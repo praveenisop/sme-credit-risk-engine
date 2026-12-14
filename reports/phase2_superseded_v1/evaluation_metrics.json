@@ -1,0 +1,1109 @@
+{
+  "model": "baseline_logistic_v1",
+  "selected_model": {
+    "alpha": 0.0,
+    "class_weight": "none"
+  },
+  "threshold": {
+    "fpr": 0.48479675947217604,
+    "threshold": 0.1652055863754323,
+    "tpr": 0.753606462781304,
+    "youden_j": 0.268809703309128
+  },
+  "windows": {
+    "development": {
+      "metrics": {
+        "n": 858505,
+        "defaults": 111808,
+        "default_rate": 0.130235700432729,
+        "mean_predicted": 0.1302161628694971,
+        "roc_auc": 0.8222489409484632,
+        "pr_auc": 0.38048291675193213,
+        "brier": 0.09472625164790244,
+        "log_loss": 0.3124307782320601,
+        "calibration_intercept": 0.003719811853154979,
+        "calibration_slope": 1.0023997490387082
+      },
+      "confusion_at_validation_threshold": {
+        "threshold": 0.1652055863754323,
+        "tn": 598815,
+        "fp": 147882,
+        "fn": 32426,
+        "tp": 79382,
+        "precision": 0.3492942128977753,
+        "recall": 0.7099849742415569,
+        "specificity": 0.8019517957082993,
+        "flagged_share": 0.264720648103389
+      },
+      "bootstrap_row": null,
+      "bootstrap_cohort": null,
+      "reliability": [
+        {
+          "bin": "(-0.00099497, 0.0039]",
+          "n": 85851,
+          "mean_predicted": 0.0019187429336802386,
+          "observed_rate": 0.008374975247813072,
+          "observed_lo": 0.007786994890590605,
+          "observed_hi": 0.009006949800016524
+        },
+        {
+          "bin": "(0.0039, 0.0242]",
+          "n": 85850,
+          "mean_predicted": 0.011718326521138675,
+          "observed_rate": 0.028281887012230635,
+          "observed_lo": 0.027193892322194217,
+          "observed_hi": 0.0294120949731892
+        },
+        {
+          "bin": "(0.0242, 0.0485]",
+          "n": 85851,
+          "mean_predicted": 0.03706418404723,
+          "observed_rate": 0.025497664558362745,
+          "observed_lo": 0.02446427707397607,
+          "observed_hi": 0.02657351397453345
+        },
+        {
+          "bin": "(0.0485, 0.0666]",
+          "n": 85850,
+          "mean_predicted": 0.05766131954020923,
+          "observed_rate": 0.03015725101921957,
+          "observed_lo": 0.02903411024987225,
+          "observed_hi": 0.03132243723627698
+        },
+        {
+          "bin": "(0.0666, 0.0877]",
+          "n": 85852,
+          "mean_predicted": 0.0768138658216072,
+          "observed_rate": 0.04585798816568047,
+          "observed_lo": 0.04447896879639593,
+          "observed_hi": 0.0472776470030568
+        },
+        {
+          "bin": "(0.0877, 0.114]",
+          "n": 85906,
+          "mean_predicted": 0.10030167374523302,
+          "observed_rate": 0.07161315856866808,
+          "observed_lo": 0.06990800789278494,
+          "observed_hi": 0.07335661988297638
+        },
+        {
+          "bin": "(0.114, 0.148]",
+          "n": 85793,
+          "mean_predicted": 0.13026313847603985,
+          "observed_rate": 0.10866853939132563,
+          "observed_lo": 0.10660349206970492,
+          "observed_hi": 0.11076862958140919
+        },
+        {
+          "bin": "(0.148, 0.208]",
+          "n": 85855,
+          "mean_predicted": 0.1750498697962369,
+          "observed_rate": 0.20764078970356997,
+          "observed_lo": 0.2049406939734728,
+          "observed_hi": 0.21036704665051653
+        },
+        {
+          "bin": "(0.208, 0.317]",
+          "n": 85847,
+          "mean_predicted": 0.2557877122085443,
+          "observed_rate": 0.33610959031765814,
+          "observed_lo": 0.3329570797618197,
+          "observed_hi": 0.33927676766671916
+        },
+        {
+          "bin": "(0.317, 0.943]",
+          "n": 85850,
+          "mean_predicted": 0.4556079404985495,
+          "observed_rate": 0.4401863715783343,
+          "observed_lo": 0.43686851031363755,
+          "observed_hi": 0.4435095854653534
+        }
+      ],
+      "unseen_categories": {
+        "RevolverStatus": 0,
+        "ProcessingMethod": 0,
+        "BorrState": 0,
+        "ProjectState": 0,
+        "BusinessType": 0,
+        "BusinessAge": 0,
+        "FranchiseStatus": 0,
+        "CollateralInd": 0
+      },
+      "roc_points": 232325,
+      "pr_points": 608500
+    },
+    "validation": {
+      "metrics": {
+        "n": 120000,
+        "defaults": 6932,
+        "default_rate": 0.05776666666666667,
+        "mean_predicted": 0.2015419469088604,
+        "roc_auc": 0.6757020784167364,
+        "pr_auc": 0.10446286309271416,
+        "brier": 0.08994982894897051,
+        "log_loss": 0.3122167538160211,
+        "calibration_intercept": -2.0241544408651344,
+        "calibration_slope": 0.5299593602350204
+      },
+      "confusion_at_validation_threshold": {
+        "threshold": 0.1652055863754323,
+        "tn": 58253,
+        "fp": 54815,
+        "fn": 1708,
+        "tp": 5224,
+        "precision": 0.08701011009510484,
+        "recall": 0.753606462781304,
+        "specificity": 0.515203240527824,
+        "flagged_share": 0.500325
+      },
+      "bootstrap_row": {
+        "default_rate": {
+          "lo": 0.05632416666666667,
+          "hi": 0.059042083333333335,
+          "valid_replicates": 500
+        },
+        "mean_predicted": {
+          "lo": 0.20061916783117464,
+          "hi": 0.20241120668089213,
+          "valid_replicates": 500
+        },
+        "roc_auc": {
+          "lo": 0.6696649695131757,
+          "hi": 0.6819146254850905,
+          "valid_replicates": 500
+        },
+        "pr_auc": {
+          "lo": 0.10023543659413439,
+          "hi": 0.10944455702641767,
+          "valid_replicates": 500
+        },
+        "brier": {
+          "lo": 0.08915997569967889,
+          "hi": 0.09078997404622483,
+          "valid_replicates": 500
+        },
+        "log_loss": {
+          "lo": 0.3099818027491088,
+          "hi": 0.3145032278483084,
+          "valid_replicates": 500
+        },
+        "calibration_intercept": {
+          "lo": -2.062512483151596,
+          "hi": -1.9884961854489467,
+          "valid_replicates": 500
+        },
+        "calibration_slope": {
+          "lo": 0.5073673133448781,
+          "hi": 0.5534887070069308,
+          "valid_replicates": 500
+        }
+      },
+      "bootstrap_cohort": {
+        "default_rate": {
+          "lo": 0.038308937257627046,
+          "hi": 0.08812207482899,
+          "valid_replicates": 500
+        },
+        "mean_predicted": {
+          "lo": 0.19375291737583594,
+          "hi": 0.20635909545281103,
+          "valid_replicates": 500
+        },
+        "roc_auc": {
+          "lo": 0.6714440031609057,
+          "hi": 0.6862448629052131,
+          "valid_replicates": 500
+        },
+        "pr_auc": {
+          "lo": 0.0738563869560475,
+          "hi": 0.15624511120458723,
+          "valid_replicates": 500
+        },
+        "brier": {
+          "lo": 0.08229740274314183,
+          "hi": 0.10014837706255013,
+          "valid_replicates": 500
+        },
+        "log_loss": {
+          "lo": 0.2922768076742454,
+          "hi": 0.3377673908541364,
+          "valid_replicates": 500
+        },
+        "calibration_intercept": {
+          "lo": -2.4491945525036027,
+          "hi": -1.4910926240322182,
+          "valid_replicates": 500
+        },
+        "calibration_slope": {
+          "lo": 0.523910473839863,
+          "hi": 0.5621761776282928,
+          "valid_replicates": 500
+        }
+      },
+      "reliability": [
+        {
+          "bin": "(-0.0007750000000000001, 0.0125]",
+          "n": 12000,
+          "mean_predicted": 0.005837074881204428,
+          "observed_rate": 0.008416666666666666,
+          "observed_lo": 0.0069321628826274065,
+          "observed_hi": 0.010215802590458695
+        },
+        {
+          "bin": "(0.0125, 0.0603]",
+          "n": 12000,
+          "mean_predicted": 0.035814744163099384,
+          "observed_rate": 0.02033333333333333,
+          "observed_lo": 0.017957348047833672,
+          "observed_hi": 0.023016323636025217
+        },
+        {
+          "bin": "(0.0603, 0.0978]",
+          "n": 12000,
+          "mean_predicted": 0.0806229447883164,
+          "observed_rate": 0.027666666666666666,
+          "observed_lo": 0.0248798377300051,
+          "observed_hi": 0.030755807006637048
+        },
+        {
+          "bin": "(0.0978, 0.132]",
+          "n": 12000,
+          "mean_predicted": 0.11490137140201243,
+          "observed_rate": 0.03941666666666667,
+          "observed_lo": 0.03608001170428765,
+          "observed_hi": 0.04304811258283675
+        },
+        {
+          "bin": "(0.132, 0.165]",
+          "n": 12000,
+          "mean_predicted": 0.1481537910021872,
+          "observed_rate": 0.04683333333333333,
+          "observed_lo": 0.043195938596488216,
+          "observed_hi": 0.0507607720735647
+        },
+        {
+          "bin": "(0.165, 0.21]",
+          "n": 12000,
+          "mean_predicted": 0.1869226520403817,
+          "observed_rate": 0.07125,
+          "observed_lo": 0.06678334114377421,
+          "observed_hi": 0.07599107525884113
+        },
+        {
+          "bin": "(0.21, 0.263]",
+          "n": 12000,
+          "mean_predicted": 0.2355085896342354,
+          "observed_rate": 0.07391666666666667,
+          "observed_lo": 0.06937062254600321,
+          "observed_hi": 0.07873542042126061
+        },
+        {
+          "bin": "(0.263, 0.329]",
+          "n": 12000,
+          "mean_predicted": 0.29382423647503414,
+          "observed_rate": 0.07733333333333334,
+          "observed_lo": 0.07268815701398088,
+          "observed_hi": 0.08224903248923876
+        },
+        {
+          "bin": "(0.329, 0.425]",
+          "n": 12000,
+          "mean_predicted": 0.37339194450415863,
+          "observed_rate": 0.08575,
+          "observed_lo": 0.0808719697696762,
+          "observed_hi": 0.09089316607821513
+        },
+        {
+          "bin": "(0.425, 0.947]",
+          "n": 12000,
+          "mean_predicted": 0.540442120197974,
+          "observed_rate": 0.12675,
+          "observed_lo": 0.12091668266954014,
+          "observed_hi": 0.13282221160982122
+        }
+      ],
+      "unseen_categories": {
+        "RevolverStatus": 0,
+        "ProcessingMethod": 207,
+        "BorrState": 0,
+        "ProjectState": 0,
+        "BusinessType": 0,
+        "BusinessAge": 0,
+        "FranchiseStatus": 0,
+        "CollateralInd": 0
+      },
+      "roc_points": 24914,
+      "pr_points": 98504
+    },
+    "test": {
+      "metrics": {
+        "n": 120460,
+        "defaults": 4277,
+        "default_rate": 0.03550556201228624,
+        "mean_predicted": 0.21765728541925553,
+        "roc_auc": 0.6891556703844766,
+        "pr_auc": 0.07428965141352861,
+        "brier": 0.08771635031108695,
+        "log_loss": 0.30565725487076967,
+        "calibration_intercept": -2.5503656867451454,
+        "calibration_slope": 0.5847264298317337
+      },
+      "confusion_at_validation_threshold": {
+        "threshold": 0.1652055863754323,
+        "tn": 53756,
+        "fp": 62427,
+        "fn": 819,
+        "tp": 3458,
+        "precision": 0.05248539121196023,
+        "recall": 0.8085106382978723,
+        "specificity": 0.46268386941290895,
+        "flagged_share": 0.5469450439980076
+      },
+      "bootstrap_row": {
+        "default_rate": {
+          "lo": 0.03449277768553877,
+          "hi": 0.03658517350157729,
+          "valid_replicates": 500
+        },
+        "mean_predicted": {
+          "lo": 0.2166743717939504,
+          "hi": 0.21857664768520346,
+          "valid_replicates": 500
+        },
+        "roc_auc": {
+          "lo": 0.6819756736010699,
+          "hi": 0.6966295371805034,
+          "valid_replicates": 500
+        },
+        "pr_auc": {
+          "lo": 0.07048939424454594,
+          "hi": 0.07855246579356202,
+          "valid_replicates": 500
+        },
+        "brier": {
+          "lo": 0.08697599110688811,
+          "hi": 0.08839995339492103,
+          "valid_replicates": 500
+        },
+        "log_loss": {
+          "lo": 0.3038050563398177,
+          "hi": 0.3074748996146331,
+          "valid_replicates": 500
+        },
+        "calibration_intercept": {
+          "lo": -2.592980103674799,
+          "hi": -2.508807091163711,
+          "valid_replicates": 500
+        },
+        "calibration_slope": {
+          "lo": 0.5568185497713309,
+          "hi": 0.61587737266589,
+          "valid_replicates": 500
+        }
+      },
+      "bootstrap_cohort": {
+        "default_rate": {
+          "lo": 0.03349492032386159,
+          "hi": 0.03770749368126238,
+          "valid_replicates": 500
+        },
+        "mean_predicted": {
+          "lo": 0.2134780210532666,
+          "hi": 0.2209657343718816,
+          "valid_replicates": 500
+        },
+        "roc_auc": {
+          "lo": 0.6847376842801239,
+          "hi": 0.6948393205082466,
+          "valid_replicates": 500
+        },
+        "pr_auc": {
+          "lo": 0.0720138466901685,
+          "hi": 0.07860027044043959,
+          "valid_replicates": 500
+        },
+        "brier": {
+          "lo": 0.08535497866847994,
+          "hi": 0.08897935296487457,
+          "valid_replicates": 500
+        },
+        "log_loss": {
+          "lo": 0.2990222539199514,
+          "hi": 0.30884131112316954,
+          "valid_replicates": 500
+        },
+        "calibration_intercept": {
+          "lo": -2.598936333819436,
+          "hi": -2.4952223829713893,
+          "valid_replicates": 500
+        },
+        "calibration_slope": {
+          "lo": 0.5795592693976066,
+          "hi": 0.595999217506932,
+          "valid_replicates": 500
+        }
+      },
+      "reliability": [
+        {
+          "bin": "(-0.000661, 0.0108]",
+          "n": 12046,
+          "mean_predicted": 0.0061975501074227396,
+          "observed_rate": 0.004233770546239415,
+          "observed_lo": 0.0032217851978763824,
+          "observed_hi": 0.005561853926544287
+        },
+        {
+          "bin": "(0.0108, 0.0623]",
+          "n": 12046,
+          "mean_predicted": 0.03216393791839441,
+          "observed_rate": 0.011041009463722398,
+          "observed_lo": 0.009324648680452203,
+          "observed_hi": 0.01306912801794662
+        },
+        {
+          "bin": "(0.0623, 0.11]",
+          "n": 12046,
+          "mean_predicted": 0.0878616314840131,
+          "observed_rate": 0.019508550556201227,
+          "observed_lo": 0.017187581411548386,
+          "observed_hi": 0.02213587861057935
+        },
+        {
+          "bin": "(0.11, 0.148]",
+          "n": 12046,
+          "mean_predicted": 0.12868780023005255,
+          "observed_rate": 0.022082018927444796,
+          "observed_lo": 0.01960617434564164,
+          "observed_hi": 0.024862581588599792
+        },
+        {
+          "bin": "(0.148, 0.184]",
+          "n": 12046,
+          "mean_predicted": 0.16494748962420228,
+          "observed_rate": 0.024821517516187948,
+          "observed_lo": 0.022190994739250004,
+          "observed_hi": 0.027755011682080197
+        },
+        {
+          "bin": "(0.184, 0.233]",
+          "n": 12046,
+          "mean_predicted": 0.20722497881215737,
+          "observed_rate": 0.03976423709115059,
+          "observed_lo": 0.0364189418426502,
+          "observed_hi": 0.04340297632643691
+        },
+        {
+          "bin": "(0.233, 0.289]",
+          "n": 12046,
+          "mean_predicted": 0.2609099971218718,
+          "observed_rate": 0.046903536443632744,
+          "observed_lo": 0.04327011833972714,
+          "observed_hi": 0.05082584655328828
+        },
+        {
+          "bin": "(0.289, 0.356]",
+          "n": 12046,
+          "mean_predicted": 0.32196638217431034,
+          "observed_rate": 0.04615640046488461,
+          "observed_lo": 0.04255191054273314,
+          "observed_hi": 0.050050258762894435
+        },
+        {
+          "bin": "(0.356, 0.457]",
+          "n": 12046,
+          "mean_predicted": 0.4013155304466924,
+          "observed_rate": 0.05097127677237257,
+          "observed_lo": 0.04718482716352687,
+          "observed_hi": 0.05504402481637792
+        },
+        {
+          "bin": "(0.457, 0.91]",
+          "n": 12046,
+          "mean_predicted": 0.5652975562734385,
+          "observed_rate": 0.08957330234102606,
+          "observed_lo": 0.08460365228402981,
+          "observed_hi": 0.09480463837758034
+        }
+      ],
+      "unseen_categories": {
+        "RevolverStatus": 0,
+        "ProcessingMethod": 11319,
+        "BorrState": 0,
+        "ProjectState": 0,
+        "BusinessType": 0,
+        "BusinessAge": 0,
+        "FranchiseStatus": 0,
+        "CollateralInd": 0
+      },
+      "roc_points": 22092,
+      "pr_points": 93094
+    },
+    "stress": {
+      "metrics": {
+        "n": 104397,
+        "defaults": 4430,
+        "default_rate": 0.04243416956425951,
+        "mean_predicted": 0.21490021160071335,
+        "roc_auc": 0.6680952547297719,
+        "pr_auc": 0.07875604006790154,
+        "brier": 0.08887054167883839,
+        "log_loss": 0.30971956301502207,
+        "calibration_intercept": -2.389911127983224,
+        "calibration_slope": 0.5446972713873254
+      },
+      "confusion_at_validation_threshold": {
+        "threshold": 0.1652055863754323,
+        "tn": 46849,
+        "fp": 53118,
+        "fn": 957,
+        "tp": 3473,
+        "precision": 0.06137018253785938,
+        "recall": 0.7839729119638826,
+        "specificity": 0.4686446527354027,
+        "flagged_share": 0.5420749638399571
+      },
+      "bootstrap_row": {
+        "default_rate": {
+          "lo": 0.041231788269777865,
+          "hi": 0.04361332222190293,
+          "valid_replicates": 500
+        },
+        "mean_predicted": {
+          "lo": 0.21403707306821776,
+          "hi": 0.2158199279994314,
+          "valid_replicates": 500
+        },
+        "roc_auc": {
+          "lo": 0.6608009487687957,
+          "hi": 0.6752530137865874,
+          "valid_replicates": 500
+        },
+        "pr_auc": {
+          "lo": 0.07490154929767273,
+          "hi": 0.08313394301378177,
+          "valid_replicates": 500
+        },
+        "brier": {
+          "lo": 0.0880461169653552,
+          "hi": 0.08968057052013459,
+          "valid_replicates": 500
+        },
+        "log_loss": {
+          "lo": 0.3075474314082983,
+          "hi": 0.3117614341585396,
+          "valid_replicates": 500
+        },
+        "calibration_intercept": {
+          "lo": -2.4312365986934203,
+          "hi": -2.3507942024934145,
+          "valid_replicates": 500
+        },
+        "calibration_slope": {
+          "lo": 0.5194825546869445,
+          "hi": 0.570914547680943,
+          "valid_replicates": 500
+        }
+      },
+      "bootstrap_cohort": {
+        "default_rate": {
+          "lo": 0.0417105338718631,
+          "hi": 0.04315898458470742,
+          "valid_replicates": 500
+        },
+        "mean_predicted": {
+          "lo": 0.2103577310558091,
+          "hi": 0.2194353011912653,
+          "valid_replicates": 500
+        },
+        "roc_auc": {
+          "lo": 0.6637584756216733,
+          "hi": 0.6733009122840958,
+          "valid_replicates": 500
+        },
+        "pr_auc": {
+          "lo": 0.0755624072434955,
+          "hi": 0.08253539659861726,
+          "valid_replicates": 500
+        },
+        "brier": {
+          "lo": 0.08719108024668876,
+          "hi": 0.09054727050208441,
+          "valid_replicates": 500
+        },
+        "log_loss": {
+          "lo": 0.30552094640243643,
+          "hi": 0.3139113481654981,
+          "valid_replicates": 500
+        },
+        "calibration_intercept": {
+          "lo": -2.4092994315565415,
+          "hi": -2.3691853392758575,
+          "valid_replicates": 500
+        },
+        "calibration_slope": {
+          "lo": 0.5312958005864643,
+          "hi": 0.5607716130955427,
+          "valid_replicates": 500
+        }
+      },
+      "reliability": [
+        {
+          "bin": "(-0.000639, 0.0118]",
+          "n": 10440,
+          "mean_predicted": 0.006358614666882562,
+          "observed_rate": 0.0028735632183908046,
+          "observed_lo": 0.0020136540575502225,
+          "observed_hi": 0.004099178958217756
+        },
+        {
+          "bin": "(0.0118, 0.0737]",
+          "n": 10440,
+          "mean_predicted": 0.0413380296724246,
+          "observed_rate": 0.01743295019157088,
+          "observed_lo": 0.015094117908586942,
+          "observed_hi": 0.020126778571844476
+        },
+        {
+          "bin": "(0.0737, 0.112]",
+          "n": 10443,
+          "mean_predicted": 0.09438130184254948,
+          "observed_rate": 0.02355644929617926,
+          "observed_lo": 0.020818106845685306,
+          "observed_hi": 0.026645182497119873
+        },
+        {
+          "bin": "(0.112, 0.147]",
+          "n": 10436,
+          "mean_predicted": 0.1289683759711467,
+          "observed_rate": 0.030471444998083557,
+          "observed_lo": 0.027342621412758797,
+          "observed_hi": 0.03394580537048276
+        },
+        {
+          "bin": "(0.147, 0.18]",
+          "n": 10442,
+          "mean_predicted": 0.1633267152657393,
+          "observed_rate": 0.03399731852135606,
+          "observed_lo": 0.03068920362867854,
+          "observed_hi": 0.03764817844736009
+        },
+        {
+          "bin": "(0.18, 0.225]",
+          "n": 10437,
+          "mean_predicted": 0.20016455844889744,
+          "observed_rate": 0.054038516815176775,
+          "observed_lo": 0.04986270098541154,
+          "observed_hi": 0.05854249445202299
+        },
+        {
+          "bin": "(0.225, 0.282]",
+          "n": 10440,
+          "mean_predicted": 0.2539626280160616,
+          "observed_rate": 0.05919540229885058,
+          "observed_lo": 0.05482866610344655,
+          "observed_hi": 0.06388641242036161
+        },
+        {
+          "bin": "(0.282, 0.352]",
+          "n": 10439,
+          "mean_predicted": 0.3152081128355548,
+          "observed_rate": 0.056135645176741064,
+          "observed_lo": 0.05188108589258923,
+          "observed_hi": 0.06071676053753934
+        },
+        {
+          "bin": "(0.352, 0.447]",
+          "n": 10440,
+          "mean_predicted": 0.39355433661778727,
+          "observed_rate": 0.05239463601532567,
+          "observed_lo": 0.048282688597428854,
+          "observed_hi": 0.05683586028170098
+        },
+        {
+          "bin": "(0.447, 0.899]",
+          "n": 10440,
+          "mean_predicted": 0.5517564040993239,
+          "observed_rate": 0.09425287356321839,
+          "observed_lo": 0.08879650779122676,
+          "observed_hi": 0.10000772354881045
+        }
+      ],
+      "unseen_categories": {
+        "RevolverStatus": 0,
+        "ProcessingMethod": 15550,
+        "BorrState": 0,
+        "ProjectState": 0,
+        "BusinessType": 0,
+        "BusinessAge": 0,
+        "FranchiseStatus": 0,
+        "CollateralInd": 0
+      },
+      "roc_points": 20211,
+      "pr_points": 76669
+    }
+  },
+  "cohorts": [
+    {
+      "window": "development",
+      "ApprovalFY": "1991",
+      "rows": 16166,
+      "defaults": 1179,
+      "observed_rate": 0.07293084250896945,
+      "mean_predicted": 0.07464321994389744,
+      "roc_auc": 0.6965797556072487
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "1992",
+      "rows": 20932,
+      "defaults": 1140,
+      "observed_rate": 0.05446206764762087,
+      "mean_predicted": 0.06185769931943558,
+      "roc_auc": 0.8375737716107163
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "1993",
+      "rows": 23163,
+      "defaults": 1100,
+      "observed_rate": 0.047489530717091916,
+      "mean_predicted": 0.060313044118077815,
+      "roc_auc": 0.8536159881001925
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "1994",
+      "rows": 31863,
+      "defaults": 2160,
+      "observed_rate": 0.06779022690895396,
+      "mean_predicted": 0.07219460569501801,
+      "roc_auc": 0.8613779035912323
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "1995",
+      "rows": 48300,
+      "defaults": 4383,
+      "observed_rate": 0.09074534161490683,
+      "mean_predicted": 0.09032265739293367,
+      "roc_auc": 0.8609861463152151
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "1996",
+      "rows": 39455,
+      "defaults": 3457,
+      "observed_rate": 0.0876188062349512,
+      "mean_predicted": 0.09754768129206806,
+      "roc_auc": 0.854543223988772
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "1997",
+      "rows": 38583,
+      "defaults": 3067,
+      "observed_rate": 0.07949096752455745,
+      "mean_predicted": 0.09179532316546049,
+      "roc_auc": 0.8590995905058822
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "1998",
+      "rows": 35828,
+      "defaults": 2966,
+      "observed_rate": 0.08278441442447249,
+      "mean_predicted": 0.0922435904638994,
+      "roc_auc": 0.8481163059005654
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "1999",
+      "rows": 36901,
+      "defaults": 2916,
+      "observed_rate": 0.0790222487195469,
+      "mean_predicted": 0.08893492380045845,
+      "roc_auc": 0.8293446808313117
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "2000",
+      "rows": 37424,
+      "defaults": 2459,
+      "observed_rate": 0.06570649850363403,
+      "mean_predicted": 0.09190367200155258,
+      "roc_auc": 0.8258561006832661
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "2001",
+      "rows": 37119,
+      "defaults": 2513,
+      "observed_rate": 0.06770117729464695,
+      "mean_predicted": 0.09104767747323898,
+      "roc_auc": 0.8258509142046977
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "2002",
+      "rows": 44864,
+      "defaults": 3035,
+      "observed_rate": 0.06764889443651925,
+      "mean_predicted": 0.08813726824653113,
+      "roc_auc": 0.8330470772525922
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "2003",
+      "rows": 58635,
+      "defaults": 4794,
+      "observed_rate": 0.08176004093118444,
+      "mean_predicted": 0.10511367761066484,
+      "roc_auc": 0.8147730167064247
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "2004",
+      "rows": 70918,
+      "defaults": 6902,
+      "observed_rate": 0.09732366959023098,
+      "mean_predicted": 0.1183531273585209,
+      "roc_auc": 0.7908207563981215
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "2005",
+      "rows": 83987,
+      "defaults": 11947,
+      "observed_rate": 0.1422482050793575,
+      "mean_predicted": 0.15982761480295093,
+      "roc_auc": 0.770797091652299
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "2006",
+      "rows": 85997,
+      "defaults": 19850,
+      "observed_rate": 0.2308220054187937,
+      "mean_predicted": 0.1936928035864705,
+      "roc_auc": 0.7396270424178131
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "2007",
+      "rows": 87563,
+      "defaults": 24687,
+      "observed_rate": 0.2819341502689492,
+      "mean_predicted": 0.21564042325835484,
+      "roc_auc": 0.7179931230641965
+    },
+    {
+      "window": "development",
+      "ApprovalFY": "2008",
+      "rows": 60807,
+      "defaults": 13253,
+      "observed_rate": 0.2179518805400694,
+      "mean_predicted": 0.21313581331422757,
+      "roc_auc": 0.7240595798733931
+    },
+    {
+      "window": "validation",
+      "ApprovalFY": "2009",
+      "rows": 36109,
+      "defaults": 3182,
+      "observed_rate": 0.08812207482899,
+      "mean_predicted": 0.19375291737583597,
+      "roc_auc": 0.6862448629052131
+    },
+    {
+      "window": "validation",
+      "ApprovalFY": "2010",
+      "rows": 39280,
+      "defaults": 2041,
+      "observed_rate": 0.05196028513238289,
+      "mean_predicted": 0.20635909545281106,
+      "roc_auc": 0.6714440031609057
+    },
+    {
+      "window": "validation",
+      "ApprovalFY": "2011",
+      "rows": 44611,
+      "defaults": 1709,
+      "observed_rate": 0.038308937257627046,
+      "mean_predicted": 0.2036050361155941,
+      "roc_auc": 0.6848122692241376
+    },
+    {
+      "window": "test",
+      "ApprovalFY": "2012",
+      "rows": 37761,
+      "defaults": 1322,
+      "observed_rate": 0.03500966605757263,
+      "mean_predicted": 0.2209657343718816,
+      "roc_auc": 0.6948393205082466
+    },
+    {
+      "window": "test",
+      "ApprovalFY": "2013",
+      "rows": 38782,
+      "defaults": 1299,
+      "observed_rate": 0.03349492032386159,
+      "mean_predicted": 0.21347802105326663,
+      "roc_auc": 0.6887797654310498
+    },
+    {
+      "window": "test",
+      "ApprovalFY": "2014",
+      "rows": 43917,
+      "defaults": 1656,
+      "observed_rate": 0.03770749368126238,
+      "mean_predicted": 0.21850319679165506,
+      "roc_auc": 0.6847376842801239
+    },
+    {
+      "window": "stress",
+      "ApprovalFY": "2015",
+      "rows": 52241,
+      "defaults": 2179,
+      "observed_rate": 0.0417105338718631,
+      "mean_predicted": 0.2194353011912653,
+      "roc_auc": 0.6733009122840958
+    },
+    {
+      "window": "stress",
+      "ApprovalFY": "2016",
+      "rows": 52156,
+      "defaults": 2251,
+      "observed_rate": 0.04315898458470742,
+      "mean_predicted": 0.2103577310558091,
+      "roc_auc": 0.6637584756216733
+    }
+  ],
+  "coefficients_top": [
+    {
+      "feature": "categorical__ProcessingMethod_7a with EWCP",
+      "coefficient": -2.4860966195829532,
+      "odds_ratio": 0.08323422816152905
+    },
+    {
+      "feature": "categorical__ProcessingMethod_Preferred Lenders with EWCP",
+      "coefficient": -1.531191334066963,
+      "odds_ratio": 0.21627785459984908
+    },
+    {
+      "feature": "categorical__ProcessingMethod_Small Asset Base Line of Credit (CAPLine)",
+      "coefficient": -1.4877991715646672,
+      "odds_ratio": 0.22586920830158855
+    },
+    {
+      "feature": "numeric__TermInMonths",
+      "coefficient": -1.4697400160357008,
+      "odds_ratio": 0.22998526989705234
+    },
+    {
+      "feature": "log_amounts__SBAGuaranteedApproval",
+      "coefficient": -1.3824323001755945,
+      "odds_ratio": 0.25096738207792824
+    },
+    {
+      "feature": "categorical__CollateralInd_Y",
+      "coefficient": 1.2953020424200026,
+      "odds_ratio": 3.652098896356984
+    },
+    {
+      "feature": "log_amounts__GrossApproval",
+      "coefficient": 1.2353528002608418,
+      "odds_ratio": 3.4395917955533593
+    },
+    {
+      "feature": "categorical__ProcessingMethod_Community Express",
+      "coefficient": 1.153989594401482,
+      "odds_ratio": 3.1708179861623087
+    },
+    {
+      "feature": "categorical__BusinessType_unknown",
+      "coefficient": 1.0693649247771844,
+      "odds_ratio": 2.9135286024832343
+    },
+    {
+      "feature": "categorical__ProcessingMethod_Builders CAPLine",
+      "coefficient": -0.9990807745413068,
+      "odds_ratio": 0.36821776079167834
+    },
+    {
+      "feature": "categorical__BorrState_AK",
+      "coefficient": -0.8455218976422262,
+      "odds_ratio": 0.4293332317289165
+    },
+    {
+      "feature": "categorical__BusinessAge_Startup, Loan Funds will Open Business",
+      "coefficient": -0.7804246330765069,
+      "odds_ratio": 0.45821139827284335
+    },
+    {
+      "feature": "categorical__ProcessingMethod_Export Express",
+      "coefficient": -0.6886889645769442,
+      "odds_ratio": 0.5022340843063522
+    },
+    {
+      "feature": "categorical__BusinessAge_Less than 4 years old but at least 3",
+      "coefficient": -0.6598666694761044,
+      "odds_ratio": 0.5169202511451478
+    },
+    {
+      "feature": "categorical__ProcessingMethod_Contract CAPLine",
+      "coefficient": 0.6446503368411363,
+      "odds_ratio": 1.9053206923300432
+    },
+    {
+      "feature": "categorical__ProcessingMethod_Seasonal CAPLine",
+      "coefficient": 0.5310505067120199,
+      "odds_ratio": 1.7007179861809367
+    },
+    {
+      "feature": "categorical__ProcessingMethod_Patriot Express Loans",
+      "coefficient": 0.5215250158792217,
+      "odds_ratio": 1.684594725492126
+    },
+    {
+      "feature": "categorical__ProjectState_CA",
+      "coefficient": 0.4946808640128352,
+      "odds_ratio": 1.6399747805637446
+    },
+    {
+      "feature": "categorical__BorrState_VI",
+      "coefficient": -0.4591746598897689,
+      "odds_ratio": 0.6318048842905449
+    },
+    {
+      "feature": "categorical__ProjectState_VI",
+      "coefficient": -0.4591746598897689,
+      "odds_ratio": 0.6318048842905449
+    },
+    {
+      "feature": "categorical__ProcessingMethod_International Trade Loans",
+      "coefficient": 0.44673272867452135,
+      "odds_ratio": 1.563196445862717
+    },
+    {
+      "feature": "categorical__BorrState_GU",
+      "coefficient": -0.44422802184697185,
+      "odds_ratio": 0.6413191693721914
+    },
+    {
+      "feature": "categorical__ProjectState_GU",
+      "coefficient": -0.44422802184697185,
+      "odds_ratio": 0.6413191693721914
+    },
+    {
+      "feature": "categorical__BusinessAge_New, Less than 1 Year old",
+      "coefficient": -0.4375230624538278,
+      "odds_ratio": 0.6456336363602637
+    },
+    {
+      "feature": "categorical__ProjectState_NV",
+      "coefficient": 0.4293393423574394,
+      "odds_ratio": 1.5362422580251567
+    }
+  ],
+  "intercept": -2.2052259337327373
+}

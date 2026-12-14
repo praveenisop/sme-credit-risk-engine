@@ -1,0 +1,48 @@
+{
+  "benchmarks": {
+    "by_window": {
+      "development": {
+        "const_dev_brier": 0.11327436276552545,
+        "const_dev_logloss": 0.38683451761746607,
+        "model_brier": 0.09884402104548387,
+        "model_logloss": 0.32868302921496273,
+        "observed_rate": 0.130235700432729
+      },
+      "stress": {
+        "const_dev_brier": 0.048342619640497984,
+        "const_dev_logloss": 0.2201102657663884,
+        "model_brier": 0.045639663434566095,
+        "model_logloss": 0.1912111810422945,
+        "observed_rate": 0.04243416956425951
+      },
+      "test": {
+        "const_dev_brier": 0.043218716203634176,
+        "const_dev_logloss": 0.2069536966377366,
+        "model_brier": 0.04126352230944713,
+        "model_logloss": 0.1785787324485253,
+        "observed_rate": 0.03550556201228624
+      },
+      "validation": {
+        "const_dev_brier": 0.05968143974387557,
+        "const_dev_logloss": 0.2492247821435242,
+        "model_brier": 0.05743713684131732,
+        "model_logloss": 0.22272531594978742,
+        "observed_rate": 0.05776666666666667
+      }
+    },
+    "development_rate": 0.130235700432729
+  },
+  "decomposition_identity_max_gap": 1.7763568394002505e-15,
+  "decomposition_identity_max_gap_v1": 1.7763568394002505e-15,
+  "inference_max_abs_diff": 0.0,
+  "model": "baseline_logistic_v2.joblib",
+  "selected_model": {
+    "alpha": 0.0,
+    "class_weight": "none"
+  },
+  "target_check": {
+    "disagreements": 0,
+    "rows": 1203362,
+    "rows_with_independent_label": 1203362
+  }
+}

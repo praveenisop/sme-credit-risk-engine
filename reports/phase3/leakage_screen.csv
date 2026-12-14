@@ -1,0 +1,10 @@
+feature,validation_roc_auc,note
+GrossApproval,0.6608398799982714,primary feature
+SBAGuaranteedApproval,0.658741080565707,primary feature
+RevolverStatus,0.4945779427812576,primary feature
+ProcessingMethod,0.5848160522044438,primary feature
+BorrState,0.5326088959616007,primary feature
+ProjectState,0.5332622396051452,primary feature
+BusinessType,0.5223328986099925,primary feature
+FranchiseStatus,0.49549443368426993,primary feature
+TermInMonths,0.9270969949891104,excluded: outcome leakage

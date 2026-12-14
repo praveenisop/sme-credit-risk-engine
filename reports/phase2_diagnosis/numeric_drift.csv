@@ -1,0 +1,13 @@
+feature,window,median,missing_share
+GrossApproval,development,80000.0,0.0
+SBAGuaranteedApproval,development,52000.0,0.0
+TermInMonths,development,84.0,0.0
+GrossApproval,validation,100000.0,0.0
+SBAGuaranteedApproval,validation,55800.0,0.0
+TermInMonths,validation,84.0,0.0
+GrossApproval,test,108000.0,0.0
+SBAGuaranteedApproval,test,75000.0,0.0
+TermInMonths,test,84.0,0.0
+GrossApproval,stress,100000.0,0.0
+SBAGuaranteedApproval,stress,65000.0,0.0
+TermInMonths,stress,84.0,0.0

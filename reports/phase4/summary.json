@@ -1,0 +1,20 @@
+{
+  "champion": "lightgbm_full",
+  "champion_sha256": "e608d1eea0f9b6743644853a5d1899e42f15f024ccf4751d7d88053b7a5a21cd",
+  "lgd_source": "Measured proxy (reports/phase4/severity_proxy.json, amount-weighted FY1991-2003)",
+  "gross_lgd": 0.6264168765212216,
+  "view": "lender",
+  "ccf": 1.0,
+  "economics": {
+    "annual_rate": 0.11,
+    "funding_cost": 0.05,
+    "expected_life_years": 3.0,
+    "default_timing": 0.5,
+    "origination_cost": 1500.0,
+    "servicing_cost_per_year": 250.0,
+    "capital_ratio": 0.08,
+    "cost_of_capital": 0.12,
+    "hurdle": 0.0
+  },
+  "note": "All economics are Assumptions. Simulated realised profit applies them to observed outcomes. Test rows are exploratory. Not IFRS 9."
+}

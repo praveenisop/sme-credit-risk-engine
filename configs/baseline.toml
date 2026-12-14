@@ -1,0 +1,75 @@
+# Phase 2: baseline logistic regression experiment.
+#
+# The population is frozen by configs/modelling.toml and the sample manifest. This file
+# chooses the model features and the experiment grid. It does not change the population.
+# Changing any value here changes the experiment and its metadata hash.
+
+[experiment]
+name = "baseline_logistic_v2"
+# v2 supersedes v1 (reports/phase2_superseded_v1). v1 included BusinessAge and
+# CollateralInd; see the diagnosis in reports/phase2_diagnosis/ for why they were removed.
+seed = 42                          # deterministic solver; recorded for reproducibility
+max_iter = 2000
+sample = "data/processed/sba_7a_modelling_sample.csv.gz"
+manifest = "data/processed/sba_7a_modelling_sample.manifest.json"
+spec = "configs/modelling.toml"
+
+[features]
+# Approval-time fields. Every name must be in the sample and not in the forbidden list
+# (sme_credit.dataset.FORBIDDEN_IN_SAMPLE). Checked by tests.
+numeric = ["GrossApproval", "SBAGuaranteedApproval", "TermInMonths"]
+# Heavy-tailed amounts are log1p-transformed before scaling (non-negative amounts only).
+log_numeric = ["GrossApproval", "SBAGuaranteedApproval"]
+categorical = [
+    "RevolverStatus",
+    "ProcessingMethod",
+    "BorrState",
+    "ProjectState",
+    "BusinessType",
+    "FranchiseStatus",
+]
+# Decided, not forgotten. Not used by the primary baseline:
+#   NaicsSector                 era proxy (see docs/feature_availability.md, row 26)
+#   InitialInterestRate         historically incomplete before FY2010 (row 22)
+#   FixedorVariableInterestInd  historically incomplete before FY2010 (row 23)
+#   FranchiseCode               raw code, replaced by FranchiseStatus
+#   CollateralInd               v2 removal. Timing NOT VERIFIED (row 42). Its association
+#                               with default reverses between eras: default rate for Y
+#                               is 56-77% in approval years 1995-2003 and 3% from 2009.
+#                               Removed until its timing and coding are verified.
+#   BusinessAge                 v2 removal. Category mix changes sharply between eras
+#                               (e.g. "Less than 4 years old but at least 3" is 57% of
+#                               development and about 5% of later windows), which points
+#                               to a coding change. The dictionary lists no categories.
+# Both removals are tested as sensitivities in the diagnosis report, not assumed.
+# NOTE: configs/modelling.toml still lists NaicsSector in its baseline. That list is
+# frozen with the sample. This file is the authority for the Phase 2 model.
+
+[grid]
+# alpha is the regularisation strength in scikit-learn >= 1.10 (alpha = 1 / C).
+# alpha = 0 is unpenalised logistic regression. The values 1, 10 and 100 were chosen
+# to span a range of penalty strengths; the validation log loss decides between them.
+# The effective strength relative to the data is reported in the metadata, not assumed.
+alpha = [0.0, 1.0, 10.0, 100.0]
+class_weight = ["none", "balanced"]
+
+[selection]
+# Model and regularisation are selected on validation log loss only. Log loss is a
+# proper scoring rule, so it penalises miscalibration. ROC-AUC is reported but does
+# not decide, because class weighting changes probability levels without changing
+# ranking.
+criterion = "validation_log_loss"
+# Decision threshold: Youden's J (sensitivity + specificity - 1) on validation only.
+threshold_rule = "youden_j_validation"
+
+[bootstrap]
+replicates = 500
+# Row bootstrap ignores that loans in one approval year share conditions.
+# Cohort (approval-year) bootstrap resamples whole cohorts. Both are reported.
+seed = 42
+
+[paths]
+model = "models/baseline_logistic_v2.joblib"
+predictions = "data/processed/baseline/predictions.csv.gz"
+reports = "reports/phase2"
+diagnosis = "reports/phase2_diagnosis"

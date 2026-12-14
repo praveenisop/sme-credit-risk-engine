@@ -1,0 +1,73 @@
+# Stage 3-5 experiments: challengers, calibration, validation and explainability.
+#
+# Population: frozen by configs/modelling.toml and the sample manifest (unchanged).
+# Selection: validation window (FY2009-2011) only.
+# Test protocol: the FY2012-2014 primary test outcomes were inspected during the
+# Phase 2 diagnosis. They are reported as EXPLORATORY and are never used to tune,
+# select, calibrate or choose features. Stress (FY2015-2016) is informational.
+
+[experiment]
+seed = 42
+n_jobs = 4                   # fixed thread count: LightGBM determinism depends on it
+sample = "data/processed/sba_7a_modelling_sample.csv.gz"
+manifest = "data/processed/sba_7a_modelling_sample.manifest.json"
+spec = "configs/modelling.toml"
+registry = "reports/experiments/registry.json"
+reports = "reports/phase3"
+models = "models/phase3"
+
+[features]
+# v2 approval-time feature set (CollateralInd and BusinessAge removed; see
+# docs/phase2_diagnosis.md). Same set for every family, so comparisons use
+# identical eligible observations and identical inputs.
+# TermInMonths is EXCLUDED: outcome leakage. 91% of defaulted loans have a term
+# that is not a whole number of years, against 15-23% of other loans, and a
+# one-feature model scores validation ROC-AUC 0.927. The recorded term appears to be
+# revised after default. Evidence: reports/phase3/leakage_screen.csv.
+numeric = ["GrossApproval", "SBAGuaranteedApproval"]
+log_numeric = ["GrossApproval", "SBAGuaranteedApproval"]
+categorical = [
+    "RevolverStatus",
+    "ProcessingMethod",
+    "BorrState",
+    "ProjectState",
+    "BusinessType",
+    "FranchiseStatus",
+]
+
+[training_windows]
+# Decision recorded 2026-12-14 (user): pre-crisis window is PRIMARY; the full
+# development window is retained as a challenger for sensitivity.
+primary = [1991, 2003]
+full = [1991, 2008]
+
+[logistic]
+# L2 strength (alpha = 1/C). No class weighting: v1 showed it worsens log loss.
+alpha = [0.0, 1.0, 10.0, 100.0]
+
+[lightgbm]
+# Deliberately small grid (8 candidates per window). Shallow, heavily regularised
+# trees: the signal is modest and the out-of-time shift is large, so depth and
+# many rounds are more likely to fit era effects than durable risk structure.
+learning_rate = [0.05]
+n_estimators = [200, 500]
+num_leaves = [15, 63]
+min_child_samples = [500]
+reg_lambda = [0.0, 10.0]
+
+[calibration]
+methods = ["none", "platt", "isotonic"]
+# Selection by leave-one-approval-year-out log loss within FY2009-2011.
+
+[bootstrap]
+replicates = 200
+seed = 42
+
+[leakage]
+# Any primary feature whose one-feature model exceeds this validation ROC-AUC stops
+# the run (sme_credit.modelling.leakage). An Assumption, stated, not tuned.
+single_feature_auc_limit = 0.80
+
+[sensitivity]
+# NAICS sector inclusion experiment (excluded from the primary set as an era proxy).
+naics_feature = "NaicsSector"
