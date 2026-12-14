@@ -1,0 +1,62 @@
+{
+  "artifact": "lightgbm_full.joblib",
+  "artifact_sha256": "e608d1eea0f9b6743644853a5d1899e42f15f024ccf4751d7d88053b7a5a21cd",
+  "calibration": "isotonic",
+  "calibration_oof_log_loss": {
+    "isotonic": 0.20969063897053614,
+    "none": 0.24269586153135014,
+    "platt": 0.21038790428851809
+  },
+  "calibrator_params": {
+    "breakpoints": 94
+  },
+  "config_sha256": "772953f0e299f1b67680938516955775d63d0786cc41bfd8f1ecc8824796d0b8",
+  "family": "lightgbm",
+  "features": {
+    "categorical": [
+      "RevolverStatus",
+      "ProcessingMethod",
+      "BorrState",
+      "ProjectState",
+      "BusinessType",
+      "FranchiseStatus"
+    ],
+    "log_numeric": [
+      "GrossApproval",
+      "SBAGuaranteedApproval"
+    ],
+    "numeric": [
+      "GrossApproval",
+      "SBAGuaranteedApproval"
+    ]
+  },
+  "id": "lightgbm_full",
+  "params": {
+    "learning_rate": 0.05,
+    "min_child_samples": 500,
+    "n_estimators": 500,
+    "num_leaves": 15,
+    "reg_lambda": 0.0
+  },
+  "sample_sha256": "269bc664048e546b32fb54c0d2db71b8996b26bf2f933c9e0b49ac71edcf3d89",
+  "status": "champion",
+  "threshold_validation_youden": {
+    "fpr": 0.25276824565748046,
+    "threshold": 0.060828877005347594,
+    "tpr": 0.5284189267166762,
+    "youden_j": 0.27565068105919577
+  },
+  "training_rate": 0.130235700432729,
+  "training_rows": 858505,
+  "training_window": [
+    1991,
+    2008
+  ],
+  "versions": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.14.10",
+    "sklearn": "1.10.0"
+  }
+}

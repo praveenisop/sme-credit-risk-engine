@@ -1,0 +1,522 @@
+[
+  {
+    "calibration": "none",
+    "family": "logistic",
+    "features": "see reports",
+    "id": "baseline_logistic_v1",
+    "notes": "v1: included TermInMonths (outcome leakage, found in Stage 3) and CollateralInd, BusinessAge (era-coded). Metrics not comparable.",
+    "params": {
+      "alpha": 0.0,
+      "class_weight": "none"
+    },
+    "status": "superseded",
+    "stress": {
+      "brier": 0.08887054167883839,
+      "calibration_intercept": -2.389911127983224,
+      "calibration_slope": 0.5446972713873254,
+      "default_rate": 0.04243416956425951,
+      "defaults": 4430,
+      "log_loss": 0.30971956301502207,
+      "mean_predicted": 0.21490021160071335,
+      "n": 104397,
+      "pr_auc": 0.07875604006790154,
+      "roc_auc": 0.6680952547297719
+    },
+    "test_exploratory": {
+      "brier": 0.08771635031108695,
+      "calibration_intercept": -2.5503656867451454,
+      "calibration_slope": 0.5847264298317337,
+      "default_rate": 0.03550556201228624,
+      "defaults": 4277,
+      "log_loss": 0.30565725487076967,
+      "mean_predicted": 0.21765728541925553,
+      "n": 120460,
+      "pr_auc": 0.07428965141352861,
+      "roc_auc": 0.6891556703844766
+    },
+    "test_protocol": "FY2012-2014 outcomes were inspected during the Phase 2 diagnosis; reported as exploratory, never used for any decision.",
+    "training_window": [
+      1991,
+      2008
+    ],
+    "validation": {
+      "brier": 0.08994982894897051,
+      "calibration_intercept": -2.0241544408651344,
+      "calibration_slope": 0.5299593602350204,
+      "default_rate": 0.05776666666666667,
+      "defaults": 6932,
+      "log_loss": 0.3122167538160211,
+      "mean_predicted": 0.2015419469088604,
+      "n": 120000,
+      "pr_auc": 0.10446286309271416,
+      "roc_auc": 0.6757020784167364
+    }
+  },
+  {
+    "calibration": "none",
+    "family": "logistic",
+    "features": "see reports",
+    "id": "baseline_logistic_v2",
+    "notes": "v2: era-coded features removed but still included TermInMonths (outcome leakage). Uncalibrated. Metrics not comparable.",
+    "params": {
+      "alpha": 0.0,
+      "class_weight": "none"
+    },
+    "status": "superseded",
+    "stress": {
+      "brier": 0.045639663434566095,
+      "calibration_intercept": -1.1427516838048064,
+      "calibration_slope": 0.9614396729241038,
+      "default_rate": 0.04243416956425951,
+      "defaults": 4430,
+      "log_loss": 0.1912111810422945,
+      "mean_predicted": 0.10926015175647528,
+      "n": 104397,
+      "pr_auc": 0.12885146359652652,
+      "roc_auc": 0.737595423419751
+    },
+    "test_exploratory": {
+      "brier": 0.04126352230944713,
+      "calibration_intercept": -1.332828984095613,
+      "calibration_slope": 0.9639319940961527,
+      "default_rate": 0.03550556201228624,
+      "defaults": 4277,
+      "log_loss": 0.1785787324485253,
+      "mean_predicted": 0.10912421786176985,
+      "n": 120460,
+      "pr_auc": 0.11234598705832517,
+      "roc_auc": 0.7581039156678908
+    },
+    "test_protocol": "FY2012-2014 outcomes were inspected during the Phase 2 diagnosis; reported as exploratory, never used for any decision.",
+    "training_window": [
+      1991,
+      2008
+    ],
+    "validation": {
+      "brier": 0.05743713684131732,
+      "calibration_intercept": -0.9714261347244975,
+      "calibration_slope": 0.9419669281047057,
+      "default_rate": 0.05776666666666667,
+      "defaults": 6932,
+      "log_loss": 0.22272531594978742,
+      "mean_predicted": 0.12149146421859869,
+      "n": 120000,
+      "pr_auc": 0.16669141850516753,
+      "roc_auc": 0.7698846236584449
+    }
+  },
+  {
+    "artifact": "models/phase3/bayes_hierarchical_primary.joblib",
+    "artifact_sha256": "5024ff42d9b463c1f2da72fad6786fcf13cb6b6c4a581fb975413f7d3f5ee64b",
+    "calibration": "isotonic",
+    "diagnostics": {
+      "divergences": 0,
+      "draws_total": 4000,
+      "max_r_hat": 1.0216778689543988,
+      "min_ess_bulk": 200.6296367179896,
+      "min_ess_tail": 347.4526183133131
+    },
+    "family": "bayesian_hierarchical_logistic",
+    "features": {
+      "banded": [
+        "size_band",
+        "guarantee_band",
+        "BusinessType",
+        "RevolverStatus",
+        "FranchiseStatus",
+        "ProcessingMethod"
+      ],
+      "partially_pooled": "BorrState"
+    },
+    "id": "bayes_hierarchical_primary",
+    "notes": "banded inputs; state partially pooled; validation metrics out-of-fold calibrated",
+    "params": {
+      "chains": 4,
+      "draws": 1000,
+      "prior_beta_sd": 1.0,
+      "prior_sigma_sd": 0.5
+    },
+    "status": "challenger",
+    "stress": {
+      "brier": 0.040735664408625895,
+      "calibration_intercept": -1.0218899751631174,
+      "calibration_slope": 0.7190246437480974,
+      "default_rate": 0.04243416956425951,
+      "defaults": 4430,
+      "log_loss": 0.1742891842469564,
+      "mean_predicted": 0.05312877074446495,
+      "n": 104397,
+      "pr_auc": 0.05760000422767803,
+      "roc_auc": 0.6091053862673101
+    },
+    "test_exploratory": {
+      "brier": 0.03459253788487195,
+      "calibration_intercept": -1.2529058171154461,
+      "calibration_slope": 0.6936021560759288,
+      "default_rate": 0.03550556201228624,
+      "defaults": 4277,
+      "log_loss": 0.15428722472320416,
+      "mean_predicted": 0.05130876860977774,
+      "n": 120460,
+      "pr_auc": 0.04874490575231615,
+      "roc_auc": 0.606226264701037
+    },
+    "test_protocol": "FY2012-2014 outcomes were inspected during the Phase 2 diagnosis; reported as exploratory, never used for any decision.",
+    "training_window": [
+      1991,
+      2003
+    ],
+    "validation": {
+      "brier": 0.05363493632906655,
+      "calibration_intercept": -0.5273132211913185,
+      "calibration_slope": 0.8014749921995091,
+      "default_rate": 0.05776666666666667,
+      "defaults": 6932,
+      "log_loss": 0.21319445266233217,
+      "mean_predicted": 0.05804597606547325,
+      "n": 120000,
+      "pr_auc": 0.10143500202075192,
+      "roc_auc": 0.6503312487645884
+    }
+  },
+  {
+    "artifact": "models/phase3/lightgbm_full.joblib",
+    "artifact_sha256": "e608d1eea0f9b6743644853a5d1899e42f15f024ccf4751d7d88053b7a5a21cd",
+    "calibration": "isotonic",
+    "family": "lightgbm",
+    "features": {
+      "categorical": [
+        "RevolverStatus",
+        "ProcessingMethod",
+        "BorrState",
+        "ProjectState",
+        "BusinessType",
+        "FranchiseStatus"
+      ],
+      "log_numeric": [
+        "GrossApproval",
+        "SBAGuaranteedApproval"
+      ],
+      "numeric": [
+        "GrossApproval",
+        "SBAGuaranteedApproval"
+      ]
+    },
+    "id": "lightgbm_full",
+    "notes": "validation metrics are leave-one-year-out calibrated (out of fold)",
+    "params": {
+      "learning_rate": 0.05,
+      "min_child_samples": 500,
+      "n_estimators": 500,
+      "num_leaves": 15,
+      "reg_lambda": 0.0
+    },
+    "status": "champion",
+    "stress": {
+      "brier": 0.04073284694578698,
+      "calibration_intercept": -1.1979586422056892,
+      "calibration_slope": 0.6351189132348233,
+      "default_rate": 0.04243416956425951,
+      "defaults": 4430,
+      "log_loss": 0.17428055382905397,
+      "mean_predicted": 0.048825488349364295,
+      "n": 104397,
+      "pr_auc": 0.05719684859148714,
+      "roc_auc": 0.606952325870246
+    },
+    "test_exploratory": {
+      "brier": 0.03455284420278771,
+      "calibration_intercept": -1.3668353091457675,
+      "calibration_slope": 0.6385054972492975,
+      "default_rate": 0.03550556201228624,
+      "defaults": 4277,
+      "log_loss": 0.15377587113691157,
+      "mean_predicted": 0.048394223091189056,
+      "n": 120460,
+      "pr_auc": 0.04968226408679888,
+      "roc_auc": 0.6072506095417494
+    },
+    "test_protocol": "FY2012-2014 outcomes were inspected during the Phase 2 diagnosis; reported as exploratory, never used for any decision.",
+    "training_window": [
+      1991,
+      2008
+    ],
+    "validation": {
+      "brier": 0.053075164038427936,
+      "calibration_intercept": -0.3512100839644997,
+      "calibration_slope": 0.863886204657946,
+      "default_rate": 0.05776666666666667,
+      "defaults": 6932,
+      "log_loss": 0.20969063897053614,
+      "mean_predicted": 0.0576394000809536,
+      "n": 120000,
+      "pr_auc": 0.12182340508256473,
+      "roc_auc": 0.6764094111921497
+    },
+    "validation_raw": {
+      "brier": 0.062114150362671955,
+      "calibration_intercept": -1.2390311755759682,
+      "calibration_slope": 0.8596079343411158,
+      "default_rate": 0.05776666666666667,
+      "defaults": 6932,
+      "log_loss": 0.24269586153135014,
+      "mean_predicted": 0.1379113454874679,
+      "n": 120000,
+      "pr_auc": 0.14530443966511297,
+      "roc_auc": 0.69475374147899
+    }
+  },
+  {
+    "artifact": "models/phase3/lightgbm_primary.joblib",
+    "artifact_sha256": "76c72b2c8c8241906ba743cacb33ec25e9b1df5c686ebf4d617c0998c69522ad",
+    "calibration": "isotonic",
+    "family": "lightgbm",
+    "features": {
+      "categorical": [
+        "RevolverStatus",
+        "ProcessingMethod",
+        "BorrState",
+        "ProjectState",
+        "BusinessType",
+        "FranchiseStatus"
+      ],
+      "log_numeric": [
+        "GrossApproval",
+        "SBAGuaranteedApproval"
+      ],
+      "numeric": [
+        "GrossApproval",
+        "SBAGuaranteedApproval"
+      ]
+    },
+    "id": "lightgbm_primary",
+    "notes": "validation metrics are leave-one-year-out calibrated (out of fold)",
+    "params": {
+      "learning_rate": 0.05,
+      "min_child_samples": 500,
+      "n_estimators": 200,
+      "num_leaves": 15,
+      "reg_lambda": 0.0
+    },
+    "status": "challenger",
+    "stress": {
+      "brier": 0.04098646879375707,
+      "calibration_intercept": -1.3466707521194001,
+      "calibration_slope": 0.6003036919105368,
+      "default_rate": 0.04243416956425951,
+      "defaults": 4430,
+      "log_loss": 0.17538077417882902,
+      "mean_predicted": 0.05232373596716302,
+      "n": 104397,
+      "pr_auc": 0.053961981473048766,
+      "roc_auc": 0.6038725838217357
+    },
+    "test_exploratory": {
+      "brier": 0.03480315745782305,
+      "calibration_intercept": -1.5321825478538513,
+      "calibration_slope": 0.5949728083768197,
+      "default_rate": 0.03550556201228624,
+      "defaults": 4277,
+      "log_loss": 0.15517902204195572,
+      "mean_predicted": 0.05107368266569092,
+      "n": 120460,
+      "pr_auc": 0.045885540483908575,
+      "roc_auc": 0.6027764461888289
+    },
+    "test_protocol": "FY2012-2014 outcomes were inspected during the Phase 2 diagnosis; reported as exploratory, never used for any decision.",
+    "training_window": [
+      1991,
+      2003
+    ],
+    "validation": {
+      "brier": 0.05389443083005408,
+      "calibration_intercept": -0.5906050525320212,
+      "calibration_slope": 0.7781953817156924,
+      "default_rate": 0.05776666666666667,
+      "defaults": 6932,
+      "log_loss": 0.21473134748050762,
+      "mean_predicted": 0.05780886299889639,
+      "n": 120000,
+      "pr_auc": 0.09512201343837615,
+      "roc_auc": 0.6383628740659889
+    },
+    "validation_raw": {
+      "brier": 0.05617231857966668,
+      "calibration_intercept": -1.2196465809417805,
+      "calibration_slope": 0.6619325652178432,
+      "default_rate": 0.05776666666666667,
+      "defaults": 6932,
+      "log_loss": 0.22202184062799077,
+      "mean_predicted": 0.09175464569034418,
+      "n": 120000,
+      "pr_auc": 0.10947652545987563,
+      "roc_auc": 0.6638046049621499
+    }
+  },
+  {
+    "artifact": "models/phase3/logistic_full.joblib",
+    "artifact_sha256": "ecb434e9e87a9195a4c5e85e67b5587b523c7340d4876e3cd809f6a40ac6ad94",
+    "calibration": "isotonic",
+    "family": "logistic",
+    "features": {
+      "categorical": [
+        "RevolverStatus",
+        "ProcessingMethod",
+        "BorrState",
+        "ProjectState",
+        "BusinessType",
+        "FranchiseStatus"
+      ],
+      "log_numeric": [
+        "GrossApproval",
+        "SBAGuaranteedApproval"
+      ],
+      "numeric": [
+        "GrossApproval",
+        "SBAGuaranteedApproval"
+      ]
+    },
+    "id": "logistic_full",
+    "notes": "validation metrics are leave-one-year-out calibrated (out of fold)",
+    "params": {
+      "alpha": 100.0
+    },
+    "status": "challenger",
+    "stress": {
+      "brier": 0.04076963775801371,
+      "calibration_intercept": -1.2382253782705863,
+      "calibration_slope": 0.6366398067494617,
+      "default_rate": 0.04243416956425951,
+      "defaults": 4430,
+      "log_loss": 0.1751959530712191,
+      "mean_predicted": 0.051536080831978484,
+      "n": 104397,
+      "pr_auc": 0.05809148349046591,
+      "roc_auc": 0.5877783133445323
+    },
+    "test_exploratory": {
+      "brier": 0.034396712091152415,
+      "calibration_intercept": -1.1536787854170145,
+      "calibration_slope": 0.716486797303077,
+      "default_rate": 0.03550556201228624,
+      "defaults": 4277,
+      "log_loss": 0.15394983375339483,
+      "mean_predicted": 0.048558558430640365,
+      "n": 120460,
+      "pr_auc": 0.04936449056102378,
+      "roc_auc": 0.5862029565151254
+    },
+    "test_protocol": "FY2012-2014 outcomes were inspected during the Phase 2 diagnosis; reported as exploratory, never used for any decision.",
+    "training_window": [
+      1991,
+      2008
+    ],
+    "validation": {
+      "brier": 0.05324092368000168,
+      "calibration_intercept": -0.45739238530499227,
+      "calibration_slope": 0.8280646288611934,
+      "default_rate": 0.05776666666666667,
+      "defaults": 6932,
+      "log_loss": 0.21217062925317876,
+      "mean_predicted": 0.058101319454812284,
+      "n": 120000,
+      "pr_auc": 0.11261433954970715,
+      "roc_auc": 0.6421458987622174
+    },
+    "validation_raw": {
+      "brier": 0.06189289327134837,
+      "calibration_intercept": -1.2013452754809812,
+      "calibration_slope": 0.8868996294221808,
+      "default_rate": 0.05776666666666667,
+      "defaults": 6932,
+      "log_loss": 0.24655497784016797,
+      "mean_predicted": 0.13999154352774565,
+      "n": 120000,
+      "pr_auc": 0.1340587160766474,
+      "roc_auc": 0.6714268264764703
+    }
+  },
+  {
+    "artifact": "models/phase3/logistic_primary.joblib",
+    "artifact_sha256": "18143b8bfffd3196c62b0fb323f882bbefcf30a4338604166aeb46ee8378adf4",
+    "calibration": "isotonic",
+    "family": "logistic",
+    "features": {
+      "categorical": [
+        "RevolverStatus",
+        "ProcessingMethod",
+        "BorrState",
+        "ProjectState",
+        "BusinessType",
+        "FranchiseStatus"
+      ],
+      "log_numeric": [
+        "GrossApproval",
+        "SBAGuaranteedApproval"
+      ],
+      "numeric": [
+        "GrossApproval",
+        "SBAGuaranteedApproval"
+      ]
+    },
+    "id": "logistic_primary",
+    "notes": "validation metrics are leave-one-year-out calibrated (out of fold)",
+    "params": {
+      "alpha": 100.0
+    },
+    "status": "challenger",
+    "stress": {
+      "brier": 0.04100548065544161,
+      "calibration_intercept": -1.3087663188323615,
+      "calibration_slope": 0.6307742196587727,
+      "default_rate": 0.04243416956425951,
+      "defaults": 4430,
+      "log_loss": 0.17571981987446417,
+      "mean_predicted": 0.05681224263119759,
+      "n": 104397,
+      "pr_auc": 0.05863066705249774,
+      "roc_auc": 0.6071322012562113
+    },
+    "test_exploratory": {
+      "brier": 0.03474099668448586,
+      "calibration_intercept": -1.4042098226933852,
+      "calibration_slope": 0.6486726752085867,
+      "default_rate": 0.03550556201228624,
+      "defaults": 4277,
+      "log_loss": 0.155193654230342,
+      "mean_predicted": 0.05334470673659106,
+      "n": 120460,
+      "pr_auc": 0.050186067900710514,
+      "roc_auc": 0.6067640008654926
+    },
+    "test_protocol": "FY2012-2014 outcomes were inspected during the Phase 2 diagnosis; reported as exploratory, never used for any decision.",
+    "training_window": [
+      1991,
+      2003
+    ],
+    "validation": {
+      "brier": 0.05389720309100483,
+      "calibration_intercept": -0.6667761594779911,
+      "calibration_slope": 0.7497893537137381,
+      "default_rate": 0.05776666666666667,
+      "defaults": 6932,
+      "log_loss": 0.21471287017191917,
+      "mean_predicted": 0.05804636380921661,
+      "n": 120000,
+      "pr_auc": 0.09159596153626638,
+      "roc_auc": 0.647081067557281
+    },
+    "validation_raw": {
+      "brier": 0.055343021416274514,
+      "calibration_intercept": -0.9193546259019966,
+      "calibration_slope": 0.8042548970169011,
+      "default_rate": 0.05776666666666667,
+      "defaults": 6932,
+      "log_loss": 0.2189246707899858,
+      "mean_predicted": 0.0909037528022067,
+      "n": 120000,
+      "pr_auc": 0.10978216822331899,
+      "roc_auc": 0.6755141033299827
+    }
+  }
+]

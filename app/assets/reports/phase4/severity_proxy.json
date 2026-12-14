@@ -1,0 +1,56 @@
+{
+  "definition": "GrossChargeOffAmount / GrossApproval for loans charged off within 5 years",
+  "status": "Measured proxy; not economic LGD (no recoveries, costs or discounting)",
+  "by_window": {
+    "development": {
+      "loans": 111808,
+      "mean": 0.8248078229356618,
+      "median": 0.8703170666666666,
+      "p10": 0.467168108888889,
+      "p90": 1.0,
+      "share_zero": 0.0005276903262736119,
+      "share_above_1": 0.024193259874069836,
+      "amount_weighted": 0.7129268782996636
+    },
+    "stress": {
+      "loans": 4430,
+      "mean": 0.822923040322749,
+      "median": 0.871834375510204,
+      "p10": 0.5053786584936503,
+      "p90": 0.9980257133333333,
+      "share_zero": 0.0,
+      "share_above_1": 0.03702031602708804,
+      "amount_weighted": 0.732420273971346
+    },
+    "test": {
+      "loans": 4277,
+      "mean": 0.7824567040904137,
+      "median": 0.83209,
+      "p10": 0.4235360177777778,
+      "p90": 0.9991730400000001,
+      "share_zero": 0.0,
+      "share_above_1": 0.030395136778115502,
+      "amount_weighted": 0.6831879748922072
+    },
+    "validation": {
+      "loans": 6932,
+      "mean": 0.8100927749652033,
+      "median": 0.8683014,
+      "p10": 0.5004187219746835,
+      "p90": 0.9961927666666667,
+      "share_zero": 0.0,
+      "share_above_1": 0.015579919215233698,
+      "amount_weighted": 0.6805577890124253
+    }
+  },
+  "primary_training_FY1991_2003": {
+    "loans": 35169,
+    "mean": 0.7437844645475896,
+    "median": 0.7548746000000001,
+    "p10": 0.3054421504504505,
+    "p90": 0.9801656611235955,
+    "share_zero": 0.0016776138076146606,
+    "share_above_1": 0.026955557451164378,
+    "amount_weighted": 0.6264168765212216
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "training_window": [
+    1991,
+    2003
+  ],
+  "training_loans": 469233,
+  "cells": 15017,
+  "draws": 1000,
+  "tune": 1000,
+  "chains": 4,
+  "kept_draws": 400,
+  "prior_sensitivity": {
+    "default": {
+      "prior_beta_sd": 1.0,
+      "prior_sigma_sd": 0.5,
+      "seconds": 115.8,
+      "diagnostics": {
+        "max_r_hat": 1.0216778689543988,
+        "min_ess_bulk": 200.6296367179896,
+        "min_ess_tail": 347.4526183133131,
+        "divergences": 0,
+        "draws_total": 4000
+      },
+      "sigma_mean": 0.32301002435018944,
+      "sigma_90": [
+        0.27212104846481766,
+        0.3841238752173842
+      ],
+      "validation_raw": {
+        "n": 120000,
+        "defaults": 6932,
+        "default_rate": 0.05776666666666667,
+        "mean_predicted": 0.0952463988471953,
+        "roc_auc": 0.6742363116345982,
+        "pr_auc": 0.1129906461947924,
+        "brier": 0.05627329748378841,
+        "log_loss": 0.2218405472459356,
+        "calibration_intercept": -1.102814046767102,
+        "calibration_slope": 0.735595714062942
+      }
+    },
+    "tight": {
+      "prior_beta_sd": 0.5,
+      "prior_sigma_sd": 0.25,
+      "seconds": 111.3,
+      "diagnostics": {
+        "max_r_hat": 1.0266586328934182,
+        "min_ess_bulk": 241.2185883101358,
+        "min_ess_tail": 503.92799629625466,
+        "divergences": 0,
+        "draws_total": 4000
+      },
+      "sigma_mean": 0.3210426308027087,
+      "sigma_90": [
+        0.2694071361092697,
+        0.3759411857124148
+      ],
+      "validation_raw": {
+        "n": 120000,
+        "defaults": 6932,
+        "default_rate": 0.05776666666666667,
+        "mean_predicted": 0.09511245624039341,
+        "roc_auc": 0.6741412131394166,
+        "pr_auc": 0.11297709549113209,
+        "brier": 0.05624497921912827,
+        "log_loss": 0.2217720408992831,
+        "calibration_intercept": -1.0988518954617157,
+        "calibration_slope": 0.7369851663062995
+      }
+    },
+    "wide": {
+      "prior_beta_sd": 2.5,
+      "prior_sigma_sd": 1.0,
+      "seconds": 113.9,
+      "diagnostics": {
+        "max_r_hat": 1.0170481860774798,
+        "min_ess_bulk": 220.40963159553797,
+        "min_ess_tail": 414.9485340324398,
+        "divergences": 0,
+        "draws_total": 4000
+      },
+      "sigma_mean": 0.3208054399479859,
+      "sigma_90": [
+        0.2706945400800443,
+        0.38011581249327236
+      ],
+      "validation_raw": {
+        "n": 120000,
+        "defaults": 6932,
+        "default_rate": 0.05776666666666667,
+        "mean_predicted": 0.09520242929693624,
+        "roc_auc": 0.6742607289709652,
+        "pr_auc": 0.11310782072927963,
+        "brier": 0.05627441140121193,
+        "log_loss": 0.2218262392717068,
+        "calibration_intercept": -1.103793992536555,
+        "calibration_slope": 0.7349127546107423
+      }
+    }
+  },
+  "calibration": "isotonic",
+  "calibration_oof_log_loss": {
+    "none": 0.2218405472459356,
+    "platt": 0.2151371012243763,
+    "isotonic": 0.21319445266233217
+  },
+  "windows_calibrated": {
+    "validation": {
+      "n": 120000,
+      "defaults": 6932,
+      "default_rate": 0.05776666666666667,
+      "mean_predicted": 0.05804597606547325,
+      "roc_auc": 0.6503312487645884,
+      "pr_auc": 0.10143500202075192,
+      "brier": 0.05363493632906655,
+      "log_loss": 0.21319445266233217,
+      "calibration_intercept": -0.5273132211913185,
+      "calibration_slope": 0.8014749921995091
+    },
+    "test": {
+      "n": 120460,
+      "defaults": 4277,
+      "default_rate": 0.03550556201228624,
+      "mean_predicted": 0.05130876860977774,
+      "roc_auc": 0.606226264701037,
+      "pr_auc": 0.04874490575231615,
+      "brier": 0.03459253788487195,
+      "log_loss": 0.15428722472320416,
+      "calibration_intercept": -1.2529058171154461,
+      "calibration_slope": 0.6936021560759288
+    },
+    "stress": {
+      "n": 104397,
+      "defaults": 4430,
+      "default_rate": 0.04243416956425951,
+      "mean_predicted": 0.05312877074446495,
+      "roc_auc": 0.6091053862673101,
+      "pr_auc": 0.05760000422767803,
+      "brier": 0.040735664408625895,
+      "log_loss": 0.1742891842469564,
+      "calibration_intercept": -1.0218899751631174,
+      "calibration_slope": 0.7190246437480974
+    }
+  },
+  "validation_interval_width_90": {
+    "mean": 0.01334807969093352,
+    "median": 0.009567724787012843
+  }
+}

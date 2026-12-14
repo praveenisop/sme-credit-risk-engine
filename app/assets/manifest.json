@@ -1,0 +1,43 @@
+{
+  "champion": "lightgbm_full",
+  "files": {
+    "bayes_hierarchical_primary.joblib": "5024ff42d9b463c1f2da72fad6786fcf13cb6b6c4a581fb975413f7d3f5ee64b",
+    "bayes_hierarchical_primary.json": "a28386eceecb582a0b34c76cdaf9ff25952fd02924c43bfc223178e0270bdaa6",
+    "configs/risk.toml": "9d84480f7b9b4d2ddd1f94b9a930bf5b034a05cbc5f8df6d83a2afeee7d02a95",
+    "docs/limitations.md": "9b19ab543f3d148d773f41d2eb9b52146a9ed4f79477fc23a1150fc49f41886c",
+    "docs/model_card.md": "e742ca8dc8887cfe2c1a71f00dd25d92d98d43b34894c2be44d75d713f769e46",
+    "docs/responsible_use.md": "75a4c815bd6eee04274601737fe381768c9134331257e171ce3223c87da943d7",
+    "lightgbm_full.joblib": "e608d1eea0f9b6743644853a5d1899e42f15f024ccf4751d7d88053b7a5a21cd",
+    "lightgbm_full.json": "3c71dcb290fef40597cc1dd60bf77d4c78e0cc9da068527be97e785ce1c812e0",
+    "reports/experiments/registry.json": "a998a132ba2c9fb67e534b54a00dc87c693d167f9df9b3763a6cb602a5b8ebee",
+    "reports/phase3/ablation.csv": "c019efd13a93e54ded89d54ab58b0fd9ed28f524095676778092b5381ebdccbd",
+    "reports/phase3/bayes/coefficients.csv": "8c84130eff9554badfa0ddb4320c2f802f9eceef67b191eecf316d1cbb2cd863",
+    "reports/phase3/bayes/posterior_predictive_counts.csv": "a5110dd39552cd4999ae8471be37175ce0584ebff9442869dd8259609201e309",
+    "reports/phase3/bayes/state_effects.csv": "d72cf73815402423a96e82d9328f381e2a367270efe53b1962c4ebfe70358501",
+    "reports/phase3/bayes/summary.json": "e3fd9065638e2b1f5394eb95a621af50f707f05e046580af70e7383b9381f0b8",
+    "reports/phase3/by_year.csv": "04956bf1a5ccad1c3e7d5008e9f64ad4cce1acf1e922735d77b90ea010fc0736",
+    "reports/phase3/candidates.csv": "49494495157522b98f0b08fba95d5410848f38a6835153e78f637f370fff7c2d",
+    "reports/phase3/drift_features.csv": "c9e3296f0d172c2953e15184db4ae32add0be23cd910984bc112e13a0dd1ffd8",
+    "reports/phase3/drift_score.csv": "ab93cabbd42fc4d71bc4b7d1d7b065a62e690b73212bebf11e25aed88c9fe0e8",
+    "reports/phase3/explanations_global.csv": "ec8a44202fc4c291fb62c8a98d361ccd670838abf3ba155d2a38d263ff52719b",
+    "reports/phase3/leakage_screen.csv": "02b875e98796218fad7097d187749cf5cb178e92ef0d5088880ebc8ffede6585",
+    "reports/phase3/reliability.csv": "2c2fb93a603952ae9d359db03298614e0545f3548b4e7b3de469fde2561793f5",
+    "reports/phase3/results.json": "81ea4d4d7c54a3d3e6ec371c38430e96738e81b8115e8f4eb9b2c7bc177c341d",
+    "reports/phase3/segments.csv": "e52ee7df5d91d73988b835c325a535b2c6fa7fe020bc06c00d57cb7853564984",
+    "reports/phase3/term_roundness_by_outcome.csv": "7771f37ce629750041c1fec2f0fe2b1963d37c5c14f2b6a3338a4c88ad3a2d3f",
+    "reports/phase4/decision_analysis.csv": "b02744fd38c7304efdba98c987364a920005c530ba84697f709dc93fe2606cb3",
+    "reports/phase4/el_backtest_by_cohort.csv": "e93fac1b78584ec73e95307efe9ff549fadd196bdffae4596cf2e8884f16ab9c",
+    "reports/phase4/scenarios.csv": "8f9c8796733a67f2af5881976829b69364449b711de6f3a75c2342e933043ee1",
+    "reports/phase4/sensitivity_grid.csv": "472b890be8404f4e5f5dfed4bc4bb248304bef834ed508c9b7d82e4a6f2c1a2d",
+    "reports/phase4/severity_by_cohort.csv": "8ed9e1262cc11b27a631457077d151ff650819bf1c78b5315cf45c2a987fb8d3",
+    "reports/phase4/severity_proxy.json": "908f691104718709915040ec6350a0a783f770a6735b088b46508b234da8e0ba",
+    "reports/phase4/summary.json": "a7869a777f04ed3d91e98959fa3a09791b2110e4605d3f7282e877fb08eea084"
+  },
+  "versions": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.14.10",
+    "sklearn": "1.10.0"
+  }
+}

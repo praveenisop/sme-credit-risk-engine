@@ -40,12 +40,17 @@ MUST_BE_IGNORED = [
     "data/interim/audit/sba_7a_audit.json",
     "models/logistic.joblib",
     "models/logistic.pkl",
+    "models/phase3/lightgbm_full.joblib",
+    "data/processed/baseline/predictions.csv.gz",
     "secrets/api_key.txt",
     "server.key",
     "cert.pem",
     ".env",
     ".env.production",
     ".streamlit/secrets.toml",
+    # Private assistant working instructions: local only, never published.
+    "CLAUDE.md",
+    ".claude/settings.local.json",
 ]
 
 # Documentation files that must stay tracked (not ignored).
@@ -79,14 +84,39 @@ def test_only_readmes_are_tracked_under_data():
     ]
 
 
+APP_ASSETS = "app/assets/"
+
+
+def _bundled_models() -> dict[str, str]:
+    """joblib files the app bundle manifest vouches for, with their SHA-256."""
+    import json
+
+    manifest = ROOT / APP_ASSETS / "manifest.json"
+    if not manifest.exists():
+        return {}
+    files = json.loads(manifest.read_text(encoding="utf-8"))["files"]
+    return {
+        APP_ASSETS + name: sha
+        for name, sha in files.items()
+        if name.endswith(".joblib")
+    }
+
+
 def test_no_model_artefacts_or_secrets_are_tracked():
+    # One audited exception: the app's two models in app/assets/, and only when
+    # the bundle manifest lists them with a matching SHA-256. Their contents
+    # (parameters only, no loan rows) are checked in tests/test_app.py.
+    from sme_credit.modelling.artifacts import sha256_file
+
     result = _git("ls-files")
     assert result.returncode == 0, result.stderr
+    bundled = _bundled_models()
     forbidden_suffixes = (".joblib", ".pkl", ".pem", ".key", ".env")
     offenders = [
         f
         for f in result.stdout.splitlines()
-        if f.endswith(forbidden_suffixes) or f.startswith("secrets/")
+        if (f.endswith(forbidden_suffixes) or f.startswith("secrets/"))
+        and not (f in bundled and sha256_file(ROOT / f) == bundled[f])
     ]
     assert offenders == [], f"sensitive files are tracked: {offenders}"
 
