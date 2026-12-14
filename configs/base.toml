@@ -1,0 +1,13 @@
+# Base configuration for the SME credit-risk engine.
+#
+# Paths are relative to the project root (the folder that contains configs/).
+# Change values here, not in code, so that every run is reproducible.
+
+[project]
+# Fixed seed for every stochastic step (sampling, splits, model fitting).
+random_seed = 42
+
+[paths]
+raw_data = "data/raw"
+interim_data = "data/interim"
+processed_data = "data/processed"
