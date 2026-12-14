@@ -1,0 +1,28 @@
+# Official SBA 7(a) FOIA resources, from https://data.sba.gov/dataset/7a-504-foia
+# Verified on 2026-12-14. Only these URLs may be used for acquisition.
+# Expected sizes are checked against the server's Content-Length on every download.
+
+[source]
+dataset_page = "https://data.sba.gov/dataset/7a-504-foia"
+dictionary_url = "https://data.sba.gov/sites/default/files/uploaded_resources/7a_504_foia_data_dictionary.xlsx"
+licence = "U.S. Government Works"
+
+[[resource]]
+name = "FOIA_7a_FY1991_FY1999_asof_260930.csv"
+url = "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY1991_FY1999_asof_260930.csv"
+expected_bytes = 146535485
+
+[[resource]]
+name = "FOIA_7a_FY2000_FY2009_asof_260930.csv"
+url = "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2000_FY2009_asof_260930.csv"
+expected_bytes = 318696252
+
+[[resource]]
+name = "FOIA_7a_FY2010_FY2019_asof_260930.csv"
+url = "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2010_FY2019_asof_260930.csv"
+expected_bytes = 255300948
+
+[[resource]]
+name = "FOIA_7a_FY2020_Present_asof_260930.csv"
+url = "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2020_Present_asof_260930.csv"
+expected_bytes = 188484797

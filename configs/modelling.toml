@@ -1,0 +1,60 @@
+# Modelling sample specification (approved 2026-12-14).
+#
+# Changing any value here changes the sample and its manifest hash, so every
+# model run can be traced to one exact specification. No model is trained by
+# the sample builder. Data construction does not use randomness.
+
+[spec]
+version = "1"
+horizon_years = 5
+origin = "disbursement"           # start = FirstDisbursementDate
+horizon_rule = "complete"         # start + horizon must be on or before AsOfDate
+exempt = "exclude"                # EXEMPT outcome withheld (bounds are sensitivities)
+chargeoff_no_date = "exclude"
+chargeoff_anomaly = "exclude"
+exclude_negative_lag = false
+exclude_pif_batch = false
+# Duplicates: only verified exact source duplicates (identical in all 42 raw fields,
+# later copies) are removed, using the provenance file. See docs/modelling_design.md.
+# Reserved for model stages. Not used by data construction, which is deterministic.
+random_seed = 42
+
+[maturity]
+# ASSUMPTIONS, chosen before any model is fitted. Change only with a documented reason.
+# A window is mature when its censored share (disbursed loans whose five-year
+# horizon ends after AsOfDate) and its withheld share (EXEMPT among resolved
+# loans) are both at or below these limits.
+censored_max = 0.001
+withheld_max = 0.05
+
+[windows]
+# Split by ApprovalFY, so each approval cohort lies entirely in one window.
+development = [1991, 2008]
+validation = [2009, 2011]
+test = [2012, 2014]               # primary out-of-time test
+stress = [2015, 2016]             # separate stress window
+# ApprovalFY 2017 and later are not written to the modelling sample.
+# Their outcomes are not complete enough for evaluation (see docs/modelling_design.md).
+
+[features]
+# Approval-time candidates only. Each one is documented in docs/feature_availability.md.
+# NaicsSector: first two characters of NaicsCode. Blank becomes "unknown" (kept as a level).
+# FranchiseStatus: "coded" if FranchiseCode is present, else "unknown". Blank is never
+# read as "not franchised".
+# Excluded on evidence (docs/feature_availability.md):
+#   InitialInterestRate, FixedorVariableInterestInd: blank for every loan approved
+#   before FY2009. They cannot be used in the development window.
+baseline = [
+  "GrossApproval",
+  "SBAGuaranteedApproval",
+  "TermInMonths",
+  "RevolverStatus",
+  "ProcessingMethod",
+  "NaicsSector",
+  "BorrState",
+  "ProjectState",
+  "BusinessType",
+  "BusinessAge",
+  "FranchiseStatus",
+  "CollateralInd",
+]
