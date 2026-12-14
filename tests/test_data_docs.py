@@ -132,7 +132,7 @@ def test_register_records_total_size_of_7a_files():
 
 
 def test_docs_do_not_claim_ifrs9_compliance():
-    # CLAUDE.md forbids claiming IFRS 9 compliance. Guards the new documents.
+    # The project never claims IFRS 9 compliance (docs/responsible_use.md).
     for path in (
         ROOT / "docs" / "data_dictionary.md",
         ROOT / "data" / "raw" / "README.md",

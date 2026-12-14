@@ -1,0 +1,297 @@
+{
+  "all_required_passed": true,
+  "gates": [
+    {
+      "id": "G01",
+      "name": "sample hash matches manifest",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "actual": "269bc664048e546b32fb54c0d2db71b8996b26bf2f933c9e0b49ac71edcf3d89",
+        "expected": "269bc664048e546b32fb54c0d2db71b8996b26bf2f933c9e0b49ac71edcf3d89"
+      }
+    },
+    {
+      "id": "G02",
+      "name": "row count matches manifest",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "actual": 1203362,
+        "expected": 1203362
+      }
+    },
+    {
+      "id": "G03",
+      "name": "specification hash matches manifest",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "actual": "04dbfd54aefa2e58350608dfb9d6d852aa747da8d1f418ee190eaf2d2b927dc4",
+        "expected": "04dbfd54aefa2e58350608dfb9d6d852aa747da8d1f418ee190eaf2d2b927dc4"
+      }
+    },
+    {
+      "id": "G04",
+      "name": "columns match the manifest",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "actual": [
+          "source_file",
+          "source_row",
+          "ApprovalFY",
+          "window",
+          "y",
+          "GrossApproval",
+          "SBAGuaranteedApproval",
+          "TermInMonths",
+          "RevolverStatus",
+          "ProcessingMethod",
+          "NaicsSector",
+          "BorrState",
+          "ProjectState",
+          "BusinessType",
+          "BusinessAge",
+          "FranchiseStatus",
+          "CollateralInd"
+        ],
+        "expected": [
+          "source_file",
+          "source_row",
+          "ApprovalFY",
+          "window",
+          "y",
+          "GrossApproval",
+          "SBAGuaranteedApproval",
+          "TermInMonths",
+          "RevolverStatus",
+          "ProcessingMethod",
+          "NaicsSector",
+          "BorrState",
+          "ProjectState",
+          "BusinessType",
+          "BusinessAge",
+          "FranchiseStatus",
+          "CollateralInd"
+        ]
+      }
+    },
+    {
+      "id": "G05",
+      "name": "no outcome, post-approval, lender, personal or unverified field",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "forbidden_present": []
+      }
+    },
+    {
+      "id": "G06",
+      "name": "target is 0 or 1 with no missing values",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "values": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "G07",
+      "name": "source references present and non-negative",
+      "passed": true,
+      "required": true,
+      "detail": {}
+    },
+    {
+      "id": "G08",
+      "name": "(source_file, source_row) unique in the sample",
+      "passed": true,
+      "required": true,
+      "detail": {}
+    },
+    {
+      "id": "G09",
+      "name": "window agrees with ApprovalFY for every row",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "mismatches": 0
+      }
+    },
+    {
+      "id": "G10",
+      "name": "each approval year lies in exactly one window",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "years": 26
+      }
+    },
+    {
+      "id": "G11",
+      "name": "numeric features parse with no missing values",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "missing": {
+          "GrossApproval": 0,
+          "SBAGuaranteedApproval": 0,
+          "TermInMonths": 0
+        }
+      }
+    },
+    {
+      "id": "G12",
+      "name": "gross approval is positive",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "non_positive": 0
+      }
+    },
+    {
+      "id": "G13",
+      "name": "categorical features have no blank values (explicit levels only)",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "blanks": {
+          "RevolverStatus": 0,
+          "ProcessingMethod": 0,
+          "NaicsSector": 0,
+          "BorrState": 0,
+          "ProjectState": 0,
+          "BusinessType": 0,
+          "BusinessAge": 0,
+          "FranchiseStatus": 0,
+          "CollateralInd": 0
+        }
+      }
+    },
+    {
+      "id": "G14",
+      "name": "FranchiseStatus and NaicsSector have valid levels",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "franchise_levels": [
+          "coded",
+          "unknown"
+        ],
+        "invalid_naics": []
+      }
+    },
+    {
+      "id": "G15",
+      "name": "every sample row traces to the provenance file",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "untraced": 0
+      }
+    },
+    {
+      "id": "G16",
+      "name": "no exact source duplicate (later copy) remains in the sample",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "exact_duplicates_in_sample": 0
+      }
+    },
+    {
+      "id": "G17",
+      "name": "every cohort's latest horizon end is on or before the cut-off",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "cohorts": 26,
+        "late_cohorts": [],
+        "row_violations": 0
+      }
+    },
+    {
+      "id": "G18",
+      "name": "development window meets the maturity limits",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "censored": 3e-06,
+        "withheld": 0.005409
+      }
+    },
+    {
+      "id": "G19",
+      "name": "validation window meets the maturity limits",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "censored": 1.6e-05,
+        "withheld": 0.016549
+      }
+    },
+    {
+      "id": "G20",
+      "name": "test window meets the maturity limits",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "censored": 8e-05,
+        "withheld": 0.036842
+      }
+    },
+    {
+      "id": "G21",
+      "name": "stress window meets the maturity limits",
+      "passed": false,
+      "required": false,
+      "detail": {
+        "censored": 0.00025,
+        "withheld": 0.067813
+      }
+    },
+    {
+      "id": "G22",
+      "name": "windows are in time order with no shared approval year",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "years_present": {
+          "development": 18,
+          "validation": 3,
+          "test": 3,
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "G23",
+      "name": "every window contains both outcome classes",
+      "passed": true,
+      "required": true,
+      "detail": {
+        "classes": {
+          "development": {
+            "0": 746697,
+            "1": 111808
+          },
+          "validation": {
+            "0": 113068,
+            "1": 6932
+          },
+          "test": {
+            "0": 116183,
+            "1": 4277
+          },
+          "stress": {
+            "0": 99967,
+            "1": 4430
+          }
+        }
+      }
+    }
+  ]
+}

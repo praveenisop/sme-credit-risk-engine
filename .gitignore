@@ -45,3 +45,8 @@ secrets/
 Thumbs.db
 .vscode/*
 !.vscode/settings.json
+models/
+
+# Private working instructions for the coding assistant: kept locally, never published.
+CLAUDE.md
+.claude/

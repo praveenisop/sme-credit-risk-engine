@@ -3,11 +3,22 @@ name = "sme-credit-risk-engine"
 version = "0.1.0"
 description = "SME credit-risk modelling and decision-support engine (learning project, US SBA 7(a) data as a proxy)"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
+    "lightgbm>=4.7.0",
+    "matplotlib>=3.11.2",
     "numpy",
     "pandas",
+    "plotly>=7.2.0",
     "scikit-learn",
+    "streamlit>=1.68.0",
+]
+
+[project.optional-dependencies]
+bayes = [
+    "pymc>=6.5.0",
 ]
 
 [dependency-groups]
@@ -34,6 +45,11 @@ src = ["src", "tests"]
 [tool.ruff.lint]
 # E/W: pycodestyle, F: pyflakes, I: import order, B: bugbear, UP: pyupgrade
 select = ["E", "W", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# App pages hold user-facing Markdown and LaTeX prose; hard-wrapping it inside Python
+# strings hurts readability without making the code clearer.
+"app/views/*" = ["E501"]
 
 [tool.ruff.format]
 quote-style = "double"

@@ -23,7 +23,7 @@ Rules, applied in priority order (the first rule that matches decides the reason
    - after the horizon end -> y = 0 (included_no_default)
 
 Limitation: ChargeOffDate is an observed proxy for default timing, not the true
-economic default date (CLAUDE.md).
+economic default date (see docs/limitations.md, item 2).
 """
 
 from __future__ import annotations

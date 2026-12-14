@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install locked dependencies (Python version from .python-version)
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run --locked ruff check .
+
+      - name: Format check
+        run: uv run --locked ruff format --check .
+
+      - name: Lockfile is current
+        run: uv lock --check
+
+      - name: Requirements export matches the lockfile
+        run: |
+          uv export --locked --no-dev --no-hashes --no-header --format requirements-txt -o /tmp/requirements.txt
+          diff -u requirements.txt /tmp/requirements.txt
+
+      # No lending data exists in CI: every test uses synthetic data or the committed
+      # aggregate app bundle. The PyMC test is skipped (the bayes extra is optional).
+      - name: Tests
+        run: uv run --locked pytest -q

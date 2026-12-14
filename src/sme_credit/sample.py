@@ -46,6 +46,13 @@ from sme_credit.labels import LabelPolicy, label_frame
 TECHNICAL_REF = ["source_file", "source_row"]
 WINDOW_ORDER = ["development", "validation", "test", "stress"]
 UNKNOWN = "unknown"
+EXPLICIT_UNKNOWN_FIELDS = (
+    "BorrState",
+    "ProjectState",
+    "BusinessType",
+    "BusinessAge",
+    "CollateralInd",
+)
 
 
 @contextlib.contextmanager
@@ -112,6 +119,10 @@ def _features(chunk: pd.DataFrame) -> pd.DataFrame:
     out["NaicsSector"] = naics.str[:2].where(naics != "", UNKNOWN)
     franchise = out["FranchiseCode"].str.strip()
     out["FranchiseStatus"] = np.where(franchise == "", UNKNOWN, "coded")
+    # Every other categorical baseline field gets an explicit level for blanks.
+    for col in EXPLICIT_UNKNOWN_FIELDS:
+        value = out[col].str.strip()
+        out[col] = value.where(value != "", UNKNOWN)
     return out
 
 
@@ -141,6 +152,9 @@ def build(
     # ---- Pass 1: labels, provenance, maturity, missingness -----------------
     included: list[pd.Series] = []
     exact_later: list[pd.Series] = []
+    nonpositive: list[pd.Series] = []
+    fy_parts: list[pd.Series] = []
+    exclude_nonpos = spec["spec"].get("exclude_nonpositive_approval", False)
     reason_by_fy: Counter = Counter()
     disbursed_by_fy: Counter = Counter()
     unknown_by_fy: dict[str, Counter] = {}
@@ -159,7 +173,9 @@ def build(
         out = label_frame(deid, policy)
         included.append(out["reason"].str.startswith("included"))
         exact_later.append(prov["exact_source_duplicate_of"].str.strip() != "")
+        nonpositive.append(pd.to_numeric(deid["GrossApproval"]) <= 0)
         fy = deid["ApprovalFY"].str.strip()
+        fy_parts.append(pd.to_numeric(fy, errors="coerce"))
         for (f, r), n in Counter(zip(fy, out["reason"], strict=True)).items():
             reason_by_fy[(f, r)] += n
         start = _parse(deid["FirstDisbursementDate"])
@@ -187,8 +203,20 @@ def build(
 
     inc_all = pd.concat(included, ignore_index=True).to_numpy()
     exact_all = pd.concat(exact_later, ignore_index=True).to_numpy()
+    nonpos_all = pd.concat(nonpositive, ignore_index=True).to_numpy()
     keep_all = inc_all & ~exact_all
-    exact_in_primary = int((inc_all & exact_all).sum())
+    fy_all = pd.concat(fy_parts, ignore_index=True).to_numpy()
+    inwin_all = np.array(
+        [window_of(None if pd.isna(v) else int(v), windows) is not None for v in fy_all]
+    )
+    nonpos_in_primary = int((inc_all & nonpos_all).sum())
+    if exclude_nonpos:
+        keep_all = keep_all & ~nonpos_all
+    # Counted separately so the manifest never mixes populations: duplicates
+    # removed from the modelling windows, and exact copies in cohorts outside
+    # the windows (never written, so nothing is removed from the sample for them).
+    exact_removed_in_windows = int((inc_all & exact_all & inwin_all).sum())
+    exact_outside_windows = int((inc_all & exact_all & ~inwin_all).sum())
 
     # ---- Maturity per approval year and per window ------------------------
     maturity: dict[str, dict] = {}
@@ -340,7 +368,10 @@ def build(
         "spec_sha256": hashlib.sha256(spec_path.read_bytes()).hexdigest(),
         "random_seed": spec["spec"]["random_seed"],
         "split_rule": "by ApprovalFY; each cohort entirely in one window",
-        "exact_source_duplicates_removed_from_primary": exact_in_primary,
+        "exact_source_duplicates_removed_from_sample": exact_removed_in_windows,
+        "exact_source_duplicates_outside_windows": exact_outside_windows,
+        "nonpositive_gross_approval_in_primary": nonpos_in_primary,
+        "nonpositive_gross_approval_excluded": bool(exclude_nonpos),
         "horizon_violations_in_sample": horizon_violations,
         "cohort_horizon_check": cutoff_checks,
         "windows": {k: list(v) for k, v in windows.items()},

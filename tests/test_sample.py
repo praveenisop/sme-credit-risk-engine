@@ -84,7 +84,7 @@ def test_only_verified_exact_duplicates_are_removed(built):
     out, _, result = built
     df = pd.read_csv(out, dtype=str, keep_default_na=False)
     assert (df["ApprovalFY"] == "2000").sum() == 2  # one PIF, one CHGOFF
-    assert result["exact_source_duplicates_removed_from_primary"] == 1
+    assert result["exact_source_duplicates_removed_from_sample"] == 1
 
 
 def test_labels_are_correct(built):

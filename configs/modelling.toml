@@ -14,6 +14,7 @@ chargeoff_no_date = "exclude"
 chargeoff_anomaly = "exclude"
 exclude_negative_lag = false
 exclude_pif_batch = false
+exclude_nonpositive_approval = true  # GrossApproval <= 0 is a data error (3 rows in the full file)
 # Duplicates: only verified exact source duplicates (identical in all 42 raw fields,
 # later copies) are removed, using the provenance file. See docs/modelling_design.md.
 # Reserved for model stages. Not used by data construction, which is deterministic.
