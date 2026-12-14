@@ -6,7 +6,7 @@ Status: **protocol. No model has been trained.** Every number is Measured from t
 - `python -m sme_credit.labels` (scenario counts, `data/interim/labels_summary.json`),
 - `python -m sme_credit.sample` (modelling sample and manifest, `data/processed/`).
 
-All outputs are gitignored. Scope: US SBA 7(a) loans only. Results do not generalise to iwoca or to UK/German SME lending (CLAUDE.md).
+All outputs are gitignored. Scope: US SBA 7(a) loans only. Results do not generalise to iwoca or to UK/German SME lending ([responsible_use.md](responsible_use.md)).
 
 Companion: [feature_availability.md](feature_availability.md).
 
@@ -83,7 +83,7 @@ Disbursement is the origin. Using approval date for the 1,795 rows with no disbu
 
 The sample builder computes the latest horizon end for each cohort from the sample rows and compares it with the cut-off. Result (Measured, `cohort_horizon_check` in the manifest):
 
-- All 26 cohorts (FY1991–FY2016) satisfy the requirement. `horizon_violations_in_sample = 0` across 1,203,363 rows.
+- All 26 cohorts (FY1991–FY2016) satisfy the requirement. `horizon_violations_in_sample = 0` across 1,203,362 rows.
 - The tightest margins are FY2014 (latest horizon end 2026-08-31, 30 days before `c`), FY2013 (2026-08-14, 47 days) and FY2016 (2026-07-29, 63 days).
 - FY2000 has the latest horizon end among FY1991–FY2000 (2025-04-14). It is inside the cut-off, and it follows from the latest FY2000 disbursement in the manifest.
 
@@ -126,16 +126,16 @@ Some of these pairs may be genuinely different borrowers at the same address (fo
 
 | Class (exclusive, in priority order) | Rows in primary | Defaults | Treatment |
 |---|---|---|---|
-| Exact source duplicate (later copy) | 426 | 0 | **Removed** |
+| Exact source duplicate (later copy), all approval years | 426 | 0 | 341 removed from the sample (FY1991–2016); 85 lie in FY2017+ cohorts outside the windows |
 | Match after identifier removal | 157 | 1 | Kept, flagged |
 | Quasi-key repeat only | 3,466 | 57 | Kept, diagnostic |
 | None | 1,367,123 | 136,447 | Kept |
 
 - Primary population: 1,371,172 rows, 136,505 defaults, rate 9.9554%.
-- After removing the 426 exact duplicates: 1,370,746 rows, 136,505 defaults, rate **9.9584%** (effect +0.003 points).
+- Table B.3 is for **all approval years** (the labels-included population). After removing all 426 exact later copies: 1,370,746 rows, 136,505 defaults, rate **9.9584%** (effect +0.003 points). The sample removes only the 341 inside the windows; see [section H](#h-population-reconciliation-phase-1).
 - Sensitivity if the 157 identifier-only matches were also removed: 9.9595%.
 
-Duplicates removed from the sample (within the approved windows) are therefore exact source duplicates only. The rule is recorded in `configs/modelling.toml` (`drop_verified_exact_duplicates`), and the provenance file is kept (`source_file`, `source_row` and the reference to the first matching row, no personal fields).
+Duplicates removed from the sample (within the approved windows) are therefore exact source duplicates only. The removal is applied by `sme_credit.sample` using the provenance file (`exact_source_duplicate_of`). The provenance file is kept (`source_file`, `source_row` and the reference to the first matching row, no personal fields).
 
 ---
 
@@ -270,7 +270,26 @@ Pre-specified rule: a conclusion is **robust** if it holds under the primary tar
 | Split definition | By `ApprovalFY`, from the specification. Deterministic. |
 | Gzip | Written with mtime 0, so equal content gives equal bytes. |
 | Chunk-size invariance | Tested (`tests/test_sample.py`). |
-| Re-run order | `deidentify`, then `duplicates`, then `labels`, then `sample`. About 4 minutes in total. |
+| Re-run order | `deidentify`, then `duplicates`, then `labels`, then `sample`, then `reconcile`, then `report` and `validate`. Run time not yet measured for the whole chain. |
+
+---
+
+## H. Population reconciliation (Phase 1)
+
+Every source row has exactly one status (`sme_credit.reconcile`, row-level file `data/interim/reconciliation/row_status.csv.gz`, technical references only). The status rules are in order: label exclusion; included but outside the windows; verified exact later copy inside the windows; non-positive approval; kept.
+
+Identities checked in code (all must hold, or the run fails):
+
+- source rows = sum of statuses;
+- labels-included rows = sum of included statuses;
+- each label exclusion count equals the labels summary;
+- exact later copies equal the duplicate summary (1,923);
+- kept rows equal the sample rows;
+- the sample removal count equals the in-window exact status count.
+
+**Correction recorded here.** The manifest key formerly called `exact_source_duplicates_removed_from_primary` held 426, which counted exact later copies in **all** approval years. Only 341 of them fall in the windows. The key is renamed to `exact_source_duplicates_removed_from_sample` (341), and the 85 outside the windows are reported as `exact_source_duplicates_outside_windows`. No row was added to or removed from the sample by this correction; the sample hash is unchanged.
+
+Ambiguous duplicates are preserved. The 527 identifier-only matches are never given the exact-duplicate status (regression test `tests/test_reconcile.py`).
 
 ---
 

@@ -43,7 +43,7 @@ for splitting only; **TECH** = technical reference, never a predictor.
 | 21 | `ProcessingMethod` | Processing route (for example SBA Express) | Set when the loan is processed, at approval. Stored as labels. | Low. Label-to-code mapping NOT VERIFIED. | 0% / 0% | IN | Describes the approval route. Known at approval by definition. |
 | 22 | `InitialInterestRate` | Interest rate at origination | Set at origination. | Timing relative to approval NOT VERIFIED. | 50.12% / **100% for FY1991–FY2008; 11.3% for FY2009; 0% from FY2010** | OUT-EVIDENCE (primary); post-2009 sensitivity planned | Blank for every loan approved before FY2009. It cannot be used in the development window, and its presence marks the era. See the post-2009 sensitivity in modelling_design.md. |
 | 23 | `FixedorVariableInterestInd` | Fixed or variable rate | Set at origination. | As row 22. | 50.12% / **100% in FY1991–FY2008** | OUT-EVIDENCE | Same blank pattern as row 22. |
-| 24 | `TermInMonths` | Loan term in months | Set at approval. | Low. | 0% / 0% | IN | Set at approval; no missingness. |
+| 24 | `TermInMonths` | Loan term in months | Set at approval. | **High (found in Stage 3).** | 0% / 0% | **OUT (Stage 3)** | Originally IN. Stage 3 found the recorded term leaks the outcome (91% of defaulted loans have a non-whole-year term against 15–23% of others; one-feature validation ROC-AUC 0.927). Excluded from all Stage 3+ models; see limitations item 27. |
 | 25 | `NaicsCode` | Industry code (NAICS) | Business industry, known at approval. | Low. | 10.31% / see row 26 | IN (as `NaicsSector`) | Used as the two-digit sector, which is less sparse. |
 | 26 | `NaicsSector` | Derived: first two digits of `NaicsCode`. Blank becomes an explicit `unknown` level. | Derived from row 25. | **Era proxy.** `unknown` is 53.4% of FY1991–2000 sample rows and 0.008% of FY2001+ rows (99.96% of all `unknown` rows are FY1991–2000). | n.a. / 14.59% of sample rows (`unknown`) | IN (candidate, with `unknown` level; evaluated with and without) | Sector is a candidate because it describes the business. The `unknown` level is almost a period indicator, so it cannot be read as an industry effect. |
 | 27 | `NaicsDescription` | Industry name | Duplicates row 25. | None. | 10.31% / n.a. | OUT-POLICY | Redundant with `NaicsCode`. |
@@ -77,6 +77,11 @@ technical references (rows 44 and 45).
 
 Twelve candidates, and each one is a hypothesis about approval-time availability until it is
 verified. The baseline is the minimum honest set, chosen before any model is fitted.
+
+> **Superseded for Stage 3+.** Later evidence removed four of these: `TermInMonths` (outcome
+> leakage), `CollateralInd` and `BusinessAge` (era-coded), and `NaicsSector` (era proxy, kept as a
+> sensitivity only). The Stage 3+ feature set is in `configs/experiments.toml` and
+> [model_card.md](model_card.md). This list is kept as the record of the original design.
 
 ## Known gaps to verify (Stage 2)
 
