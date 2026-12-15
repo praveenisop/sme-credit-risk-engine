@@ -1,0 +1,105 @@
+# Institutional-hardening programme (Phase 5). Settings only; seeds, windows,
+# features and the champion come from configs/experiments.toml and are NOT
+# redefined here. Every choice below is an Assumption with its rationale.
+
+[paths]
+reports = "reports/phase5"
+models = "models/phase5"              # gitignored
+predictions = "data/processed/phase5"  # gitignored: loan-level scores
+
+[validation]
+# Bootstrap replicates for every interval in the validation report.
+replicates = 500
+# Time-block bootstrap: resample whole approval months (loans approved in the
+# same month share economic conditions). Stratified by approval year, so each
+# replicate keeps the window's year mix ("cohort-aware").
+block = "approval_month"
+# Year-level blocks are also reported, but with 3 years per window they give
+# too few clusters for reliable intervals; they are labelled as such.
+reliability_bins = 10
+# Segment results are suppressed below these sizes (same threshold as the
+# published tables; defaults floor avoids unstable observed/expected ratios).
+min_segment_loans = 500
+min_segment_defaults = 20
+# Score cut-offs chosen on validation and applied unchanged to later windows:
+# reject the riskiest X% of validation loans.
+reject_shares = [0.05, 0.10, 0.20]
+
+[survival]
+# Time origin: first disbursement. Interval k = (start + (k-1) years, start + k years],
+# calendar years (pandas DateOffset), the same arithmetic as the five-year label.
+max_years = 10            # administrative censoring after 10 loan years
+horizons = [1, 2, 3, 5, 7, 10]
+# L2 penalty strength of the multinomial discrete-time model (alpha = 1 / C).
+alpha = 1.0
+# Training rows: the champion's training window (full development window).
+training_window = "full"
+
+[bayes_v2]
+# Same model as v1 (bayes_hierarchical_primary); only sampling settings change,
+# so diagnostic differences are attributable to sampling. Rationale: v1 max
+# R-hat 1.027 > 1.01 with min bulk ESS about 200.
+tune = 3000
+draws = 2000
+chains = 4
+target_accept = 0.95
+keep = 400
+prior_predictive_draws = 500
+rhat_limit = 1.01
+ess_bulk_min = 400
+
+[monitoring]
+# PSI conventions (rule of thumb, not a statistical test).
+psi_amber = 0.10
+psi_red = 0.25
+# Calibration-in-the-large: observed / expected (O/E) default count ratio.
+# A 15% relative miss changes expected loss by 15%: material for pricing and
+# provisioning-style use; 30% means the level is clearly wrong.
+oe_amber = 0.15          # O/E outside [0.85, 1.15]
+oe_red = 0.30            # O/E outside [0.70, 1.30]
+# Ranking deterioration vs the validation ROC-AUC (absolute drop). Set to exceed the
+# resampling noise of a window's ROC-AUC (compare the interval widths in
+# reports/phase5/validation/bootstrap_intervals.csv); 0.06 is a material loss.
+auc_drop_amber = 0.03
+auc_drop_red = 0.06
+min_loans = 500          # cohorts/segments below this are not alerted (noise, disclosure)
+# Structural data changes, reported separately from model deterioration. A feature
+# listed here is still monitored and its PSI is still shown, but its PSI does not
+# set the predictive feature state or the overall state. Measured reason:
+# ProcessingMethod has 124,533 Low Documentation Program loans before FY2009 and none
+# after; new programme codes first appear in FY2006-2011 (reports/phase5/monitoring).
+# The cause of those changes is NOT VERIFIED in the dataset.
+structural_features = ["ProcessingMethod"]
+# Share of a cohort's loans whose category was never seen in training (categorical
+# structural features). An Assumption: 5% and 10% are stated, not calibrated.
+unseen_share_amber = 0.05
+unseen_share_red = 0.10
+# Total-variation distance between a structural feature's category mix and training
+# (0 = identical, 1 = disjoint). Added in the remediation because PSI over vanished
+# categories is dominated by a probability floor. Thresholds are Assumptions set before
+# the remediated cohort results were reviewed; they are not tuned to outcomes.
+structural_mix_amber = 0.10
+structural_mix_red = 0.20
+
+[model_risk]
+# Data and target: outcome withheld (no observable outcome yet) for more than this
+# share of eligible loans -> HIGH. Set before the rating was recomputed; 10% is a
+# round number chosen a priori, not tuned. Measured share is printed in the report.
+withheld_share_high = 0.10
+# Rule-based rating used in docs/validation_report.md. A learning-project heuristic,
+# not a regulatory standard. Set in Phase 5 after the Phase 3 results were known
+# (so they are not blind); every input and outcome is printed in the report so a
+# reader can apply different limits. Rating per dimension: LOW / MEDIUM / HIGH;
+# the overall rating is the worst dimension.
+# Discrimination: lower 95% bound of out-of-time ROC-AUC (month blocks).
+auc_low = 0.70          # lower bound >= this: LOW
+auc_medium = 0.60       # lower bound >= this: MEDIUM, else HIGH
+# Calibration: observed / expected (calibrated) per out-of-time window.
+oe_low = [0.80, 1.25]   # every window inside: LOW
+oe_medium = [0.67, 1.50]  # every window inside: MEDIUM, else HIGH
+# Stability: population stability index of features versus training.
+psi_low = 0.10          # every feature below: LOW
+psi_medium = 0.25       # every feature below: MEDIUM, else HIGH
+# Uncertainty: width of the 95% ROC-AUC interval (month blocks), validation.
+auc_width_low = 0.02
+auc_width_medium = 0.05
