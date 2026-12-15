@@ -1,0 +1,4 @@
+window,declined,declined_share,declined_with_zero_breakeven_share,declined_amount_p50,declined_amount_p90,approved_amount_p50,share_declined_under_100k,share_declined_under_50k,evidence
+validation,15292,0.1274,0.744,10000.0,15000.0,126200.0,1.0,0.9999,Measured (Assumptions: risk.toml economics)
+test,10174,0.0845,0.7005,10000.0,15000.0,147150.0,1.0,1.0,Measured (Assumptions: risk.toml economics)
+stress,12280,0.1176,0.7299,10000.0,15000.0,147000.0,1.0,1.0,Measured (Assumptions: risk.toml economics)

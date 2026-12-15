@@ -1,0 +1,49 @@
+# Credit-risk engine assumptions. EVERY value here is an Assumption unless marked
+# Measured. Change them to explore; nothing here is calibrated to any real lender.
+# This engine does not implement IFRS 9 (no staging, no lifetime ECL, no forward-
+# looking macro scenarios weighted by probability) and claims no compliance.
+
+[ead]
+# EAD = approved amount x CCF. The SBA file has no balance at default, so the
+# credit conversion factor is an Assumption. 1.0 = full approved amount (conservative
+# for amortising term loans).
+ccf = 1.0
+
+[lgd]
+# Terminology: "LGD" here fills the loss-given-default slot of EL = PD x LGD x EAD.
+# It is either a measured severity proxy or an assumed value. Neither is economic LGD
+# (no recoveries, workout costs or discounting are observed).
+# "severity_proxy": Measured charge-off severity (charge-off / approved amount,
+#   amount-weighted, primary training window FY1991-2003), read from the file below.
+#   It already contains the balance-at-default share, so it must be paired with
+#   ccf = 1.0; the engine refuses any other pairing.
+# "assumed": a fixed loss given default (Assumption).
+mode = "severity_proxy"
+severity_file = "reports/phase4/severity_proxy.json"
+assumed_lgd = 0.45           # Assumption; a common reference value for senior unsecured
+# "gross": total loss (lender + SBA). "lender": loss after the SBA guarantee.
+view = "lender"
+guarantee_honoured = 1.0     # Assumption: share of the guaranteed portion the SBA pays
+
+[scenarios]
+# PD stress as a shift on the log-odds scale (multiplies the odds by e^shift);
+# LGD stress as an absolute add-on, capped at 1. Illustrative, not macro-linked.
+baseline = { pd_logit_shift = 0.0, lgd_add = 0.0 }
+adverse = { pd_logit_shift = 0.5, lgd_add = 0.05 }
+severe = { pd_logit_shift = 1.0, lgd_add = 0.10 }
+
+[economics]
+# Expected profit per loan over the expected life. All Assumptions (illustrative values).
+# The PD model predicts five-year cumulative default; PD is converted to the loan life
+# with a constant-hazard assumption (engine.loan_life_pd). Annual figures divide by the
+# expected life; cumulative figures are over the life or the five-year horizon as labelled.
+pd_horizon_years = 5.0
+annual_rate = 0.11
+funding_cost = 0.05
+expected_life_years = 5.0
+default_timing = 0.5         # share of expected life a defaulting loan earns income
+origination_cost = 1500.0
+servicing_cost_per_year = 250.0
+capital_ratio = 0.08
+cost_of_capital = 0.12
+hurdle = 0.0                 # approve if expected profit exceeds this amount

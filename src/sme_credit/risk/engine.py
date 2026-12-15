@@ -70,6 +70,8 @@ class Economics:
     capital_ratio: float
     cost_of_capital: float
     hurdle: float = 0.0
+    # Horizon of the PD model's target (five-year cumulative charge-off incidence).
+    pd_horizon_years: float = 5.0
 
 
 def load_config(
@@ -201,23 +203,45 @@ def net_carry_per_year(ead: np.ndarray, e: Economics) -> np.ndarray:
     )
 
 
-def expected_profit(pd_, lgd, ead, e: Economics) -> pd.DataFrame:
-    """Expected profit per loan over its expected life (one-horizon simplification).
+def loan_life_pd(pd_horizon, e: Economics) -> np.ndarray:
+    """Cumulative PD over the loan's expected life, from the horizon PD.
 
-    Exposure-years = L x (1 - PD x (1 - t)): a loan that defaults earns for t x L
-    years on average.
-    Profit = net carry x exposure-years - PD x LGD x EAD - origination.
+    Assumption (constant hazard): S(L) = S(H) ** (L / H), so
+    PD_life = 1 - (1 - PD_H) ** (L / H), with H = pd_horizon_years (five, the PD
+    target) and L = expected_life_years. The PD model is not refitted for this.
     """
-    pd_, lgd, ead = _arr(pd_), _arr(lgd), _arr(ead)
-    years = e.expected_life_years * (1.0 - pd_ * (1.0 - e.default_timing))
+    return 1.0 - (1.0 - _arr(pd_horizon)) ** (
+        e.expected_life_years / e.pd_horizon_years
+    )
+
+
+def horizon_pd_from_life(pd_life, e: Economics) -> np.ndarray:
+    """Inverse of loan_life_pd: the horizon PD that gives pd_life over the loan life."""
+    return 1.0 - (1.0 - _arr(pd_life)) ** (e.pd_horizon_years / e.expected_life_years)
+
+
+def expected_profit(pd_, lgd, ead, e: Economics) -> pd.DataFrame:
+    """Expected profit per loan over its expected life, with life-consistent PD.
+
+    The PD input is the five-year cumulative PD. It is converted to the loan-life PD
+    (loan_life_pd) so that expected loss covers the same years as the carry.
+    Exposure-years = L x (1 - PD_life x (1 - t)): a loan that defaults earns for t x L
+    years on average.
+    Profit = net carry x exposure-years - PD_life x LGD x EAD - origination.
+    """
+    pd_h, lgd, ead = _arr(pd_), _arr(lgd), _arr(ead)
+    pd_life = loan_life_pd(pd_h, e)
+    years = e.expected_life_years * (1.0 - pd_life * (1.0 - e.default_timing))
     carry = net_carry_per_year(ead, e) * years
-    loss = expected_loss(pd_, lgd, ead)
+    loss = expected_loss(pd_life, lgd, ead)
     profit = carry - loss - e.origination_cost
     return pd.DataFrame(
         {
+            "pd_horizon": pd_h,
+            "pd_life": pd_life,
             "exposure_years": years,
             "net_carry": carry,
-            "expected_loss": loss,
+            "expected_loss_life": loss,
             "expected_profit": profit,
         }
     )
@@ -236,8 +260,13 @@ def breakeven_pd(lgd, ead, e: Economics) -> np.ndarray:
     A = L * c - e.origination_cost
     B = lgd * ead + L * (1 - t) * c
     with np.errstate(divide="ignore", invalid="ignore"):
-        star = np.where(B > 0, (A - e.hurdle) / B, np.where(A > e.hurdle, 1.0, 0.0))
-    return np.clip(star, 0.0, 1.0)
+        star_life = np.where(
+            B > 0, (A - e.hurdle) / B, np.where(A > e.hurdle, 1.0, 0.0)
+        )
+    # Solved for the loan-life PD, then returned on the five-year horizon scale that
+    # the PD model and the lending rule use.
+    star_life = np.clip(star_life, 0.0, 1.0)
+    return np.clip(horizon_pd_from_life(star_life, e), 0.0, 1.0)
 
 
 def decide(pd_, lgd, ead, e: Economics) -> np.ndarray:
