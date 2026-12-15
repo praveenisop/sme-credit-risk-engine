@@ -1,0 +1,77 @@
+group,level,rows,observed_defaults,pred_mean,pred_lo90,pred_hi90,observed_inside_90,window
+ApprovalFY,1991,16166,1179,1020.065,963.0,1079.0,False,development
+ApprovalFY,1992,20932,1140,1263.4625,1200.0,1320.0,False,development
+ApprovalFY,1993,23163,1100,1370.815,1312.0,1431.0,False,development
+ApprovalFY,1994,31863,2160,2247.795,2164.95,2324.1,False,development
+ApprovalFY,1995,48300,4383,4248.1775,4128.0,4359.05,False,development
+ApprovalFY,1996,39455,3457,3213.87,3109.95,3316.05,False,development
+ApprovalFY,1997,38583,3067,2847.13,2763.9,2939.05,False,development
+ApprovalFY,1998,35828,2966,2530.97,2448.0,2616.0,False,development
+ApprovalFY,1999,36901,2916,2560.7975,2478.95,2650.05,False,development
+ApprovalFY,2000,37424,2459,2566.7525,2482.0,2655.05,False,development
+ApprovalFY,2001,37119,2513,2623.235,2547.95,2711.1,False,development
+ApprovalFY,2002,44864,3035,3356.3175,3260.0,3459.1,False,development
+ApprovalFY,2003,58635,4794,5329.1375,5203.9,5448.15,False,development
+BusinessType,CORPORATION,292232,21146,21150.6475,20839.6,21462.05,True,development
+BusinessType,INDIVIDUAL,148007,11626,11631.6975,11398.5,11852.1,True,development
+BusinessType,PARTNERSHIP,25228,1423,1422.98,1342.0,1500.0,True,development
+BusinessType,unknown,3766,974,972.1325,907.0,1033.1,True,development
+size_band,0,94140,9865,9867.31,9644.6,10080.15,True,development
+size_band,1,94221,9049,9047.3125,8820.95,9247.05,True,development
+size_band,2,107287,8221,8223.13,8036.95,8420.4,True,development
+size_band,3,80179,4393,4388.2375,4241.9,4543.0,True,development
+size_band,4,93406,3641,3643.325,3515.85,3775.05,True,development
+ProcessingMethod_band,7a General,111606,7058,7059.52,6871.85,7255.5,True,development
+ProcessingMethod_band,Certified Lenders Program,46541,2353,2359.375,2255.85,2464.0,True,development
+ProcessingMethod_band,Community Express,3520,847,846.255,790.0,904.05,True,development
+ProcessingMethod_band,Low Documentation Program,112621,12451,12458.8375,12248.7,12693.1,True,development
+ProcessingMethod_band,Preferred Lenders Program,110604,5543,5539.4425,5369.95,5710.1,True,development
+ProcessingMethod_band,SBA Express Program,79072,6556,6558.3825,6393.0,6739.2,True,development
+ProcessingMethod_band,other,5269,361,362.8475,320.0,407.0,True,development
+ApprovalFY,2009,36109,3182,3645.895,3530.0,3757.05,False,validation
+ApprovalFY,2010,39280,2041,3859.1,3741.85,3970.25,False,validation
+ApprovalFY,2011,44611,1709,3915.39,3797.0,4019.05,False,validation
+BusinessType,CORPORATION,100220,5596,9472.98,9232.65,9687.0,False,validation
+BusinessType,INDIVIDUAL,16958,1226,1770.915,1696.8,1841.0,False,validation
+BusinessType,PARTNERSHIP,2802,106,178.0575,154.0,199.04999999999995,False,validation
+size_band,0,38551,3824,5836.295,5663.95,6008.2,False,validation
+size_band,1,18099,1078,1977.855,1906.8,2062.0,False,validation
+size_band,2,16962,737,1364.0725,1293.85,1428.1499999999999,False,validation
+size_band,3,17467,630,1067.8925,1006.95,1128.05,False,validation
+size_band,4,28921,663,1179.675,1112.0,1249.0,False,validation
+ProcessingMethod_band,7a General,13612,602,709.51,663.0,755.0999999999999,False,validation
+ProcessingMethod_band,Certified Lenders Program,631,15,22.83,15.0,31.0,True,validation
+ProcessingMethod_band,Community Express,8566,1771,2279.54,2162.85,2420.2999999999997,False,validation
+ProcessingMethod_band,Preferred Lenders Program,31190,840,1439.88,1370.0,1513.1,False,validation
+ProcessingMethod_band,SBA Express Program,55250,2618,5873.405,5707.45,6043.05,False,validation
+ProcessingMethod_band,other,10751,1086,1104.305,1000.0,1201.1499999999999,True,validation
+ApprovalFY,2012,37761,1322,3236.3275,3136.8,3336.1,False,test
+ApprovalFY,2013,38782,1299,3250.745,3139.95,3363.1,False,test
+ApprovalFY,2014,43917,1656,3784.555,3662.65,3900.05,False,test
+BusinessType,CORPORATION,104085,3614,8870.355,8642.85,9091.05,False,test
+BusinessType,INDIVIDUAL,13995,631,1267.475,1203.95,1329.1499999999999,False,test
+BusinessType,PARTNERSHIP,2371,32,130.19,112.0,149.0,False,test
+size_band,0,31583,1622,4106.855,3963.8,4228.1,False,test
+size_band,1,19327,794,2048.63,1967.9,2121.05,False,test
+size_band,2,19490,770,1575.2225,1503.8,1650.1999999999998,False,test
+size_band,3,17039,492,1077.745,1013.0,1147.0,False,test
+size_band,4,33021,599,1459.6125,1389.95,1536.05,False,test
+ProcessingMethod_band,7a General,9460,252,490.0775,456.0,530.05,False,test
+ProcessingMethod_band,Certified Lenders Program,921,20,35.01,26.0,45.0,False,test
+ProcessingMethod_band,Preferred Lenders Program,30541,680,1361.9775,1302.0,1426.05,False,test
+ProcessingMethod_band,SBA Express Program,61632,2416,6823.35,6614.85,7019.15,False,test
+ProcessingMethod_band,other,17906,909,1559.4125,1423.9,1701.05,False,test
+ApprovalFY,2015,52241,2179,4640.3075,4495.0,4764.15,False,stress
+ApprovalFY,2016,52156,2251,4717.355,4589.0,4847.05,False,stress
+BusinessType,CORPORATION,90764,3743,8081.0075,7862.85,8280.2,False,stress
+BusinessType,INDIVIDUAL,11951,644,1167.04,1104.95,1228.05,False,stress
+BusinessType,PARTNERSHIP,1680,42,102.0575,85.0,118.0,False,stress
+size_band,0,29351,1714,4031.57,3901.9,4163.1,False,stress
+size_band,1,16499,709,1739.8075,1662.9,1819.05,False,stress
+size_band,2,19239,1016,1583.81,1505.85,1664.1499999999999,False,stress
+size_band,3,12190,483,806.2425,756.95,868.0,False,stress
+size_band,4,27118,508,1194.32,1131.95,1251.1499999999999,False,stress
+ProcessingMethod_band,7a General,5541,161,284.395,259.0,312.0,False,stress
+ProcessingMethod_band,Preferred Lenders Program,25265,768,1169.335,1105.95,1231.0,False,stress
+ProcessingMethod_band,SBA Express Program,55897,2582,6611.335,6402.0,6798.05,False,stress
+ProcessingMethod_band,other,17221,910,1273.4875,1155.9,1391.1,False,stress
