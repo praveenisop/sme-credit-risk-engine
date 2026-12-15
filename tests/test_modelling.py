@@ -473,3 +473,40 @@ def test_artifact_refuses_classes_defined_in_main(tmp_path):
     with pytest.raises(ValueError, match="__main__"):
         artifacts.save({"model": stranded}, tmp_path / "m.joblib", {"id": "x"})
     assert not (tmp_path / "m.joblib").exists()
+
+
+def test_new_category_does_not_inflate_seen_level_psi():
+    # Regression (monitoring defect): the legacy categorical_psi normalised over the
+    # union of levels, so an 8% category absent from the reference scored about 1.46
+    # on its own. The seen-level PSI must not treat that mass as drift in the seen mix.
+    from sme_credit.modelling.evaluation import categorical_psi, categorical_psi_seen
+
+    ref = pd.Series(["A"] * 500 + ["B"] * 500)
+    cur = pd.Series(["A"] * 460 + ["B"] * 460 + ["NEW"] * 80)
+    assert categorical_psi(ref, cur) > 1.0  # the artefact being fixed
+    assert categorical_psi_seen(ref, cur) < 0.01
+
+
+def test_seen_level_psi_still_detects_a_genuine_shift_in_seen_levels():
+    from sme_credit.modelling.evaluation import categorical_psi_seen
+
+    ref = pd.Series(["A"] * 500 + ["B"] * 500)
+    cur = pd.Series(["A"] * 800 + ["B"] * 200)
+    assert categorical_psi_seen(ref, cur) > 0.25
+
+
+def test_total_variation_counts_vanished_and_new_levels():
+    from sme_credit.modelling.evaluation import categorical_tvd
+
+    ref = pd.Series(["A"] * 500 + ["B"] * 500)
+    # B vanishes and NEW appears, each with mass 0.5: TVD = 0.5 * (0.5 + 0.5) = 0.5
+    cur = pd.Series(["A"] * 500 + ["NEW"] * 500)
+    assert categorical_tvd(ref, cur) == pytest.approx(0.5)
+    assert categorical_tvd(ref, ref.copy()) == pytest.approx(0.0)
+
+
+def test_seen_level_psi_is_zero_for_identical_mix():
+    from sme_credit.modelling.evaluation import categorical_psi_seen
+
+    ref = pd.Series(["A"] * 300 + ["B"] * 700)
+    assert categorical_psi_seen(ref, ref.copy()) == pytest.approx(0.0, abs=1e-12)
