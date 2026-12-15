@@ -180,6 +180,154 @@
     }
   },
   {
+    "artifact": "models/phase5/bayes_hierarchical_primary_v2.joblib",
+    "artifact_sha256": "16262b08a7d6637601d78100f92d97f10d0cc3cb21cc830f199dd62b8b2f8e50",
+    "calibration": "isotonic",
+    "diagnostics": {
+      "divergences": 0,
+      "draws_total": 8000,
+      "max_r_hat": 1.0067758677554823,
+      "min_ess_bulk": 531.967582879852,
+      "min_ess_tail": 771.2089751803716
+    },
+    "family": "bayesian_hierarchical_logistic",
+    "features": {
+      "banded": [
+        "size_band",
+        "guarantee_band",
+        "BusinessType",
+        "RevolverStatus",
+        "FranchiseStatus",
+        "ProcessingMethod"
+      ],
+      "partially_pooled": "BorrState"
+    },
+    "id": "bayes_hierarchical_primary_v2",
+    "notes": "Phase 5 reliability re-run of v1 with longer sampling; converged=True; not promoted",
+    "params": {
+      "chains": 4,
+      "draws": 2000,
+      "prior_beta_sd": 1.0,
+      "prior_sigma_sd": 0.5,
+      "target_accept": 0.95,
+      "tune": 3000
+    },
+    "status": "challenger",
+    "stress": {
+      "brier": 0.04073527242260738,
+      "calibration_intercept": -1.0232034575080746,
+      "calibration_slope": 0.7189264542645756,
+      "default_rate": 0.04243416956425951,
+      "defaults": 4430,
+      "log_loss": 0.174303434249512,
+      "mean_predicted": 0.053201916879812086,
+      "n": 104397,
+      "pr_auc": 0.05773765700284897,
+      "roc_auc": 0.6093544233028051
+    },
+    "test_exploratory": {
+      "brier": 0.03459439317934548,
+      "calibration_intercept": -1.2588410664974379,
+      "calibration_slope": 0.6917424173964136,
+      "default_rate": 0.03550556201228624,
+      "defaults": 4277,
+      "log_loss": 0.15432070905427014,
+      "mean_predicted": 0.051351386546617216,
+      "n": 120460,
+      "pr_auc": 0.048830264164150296,
+      "roc_auc": 0.6063711688491819
+    },
+    "test_protocol": "FY2012-2014 outcomes were inspected during the Phase 2 diagnosis; reported as exploratory, never used for any decision.",
+    "training_window": [
+      1991,
+      2003
+    ],
+    "validation": {
+      "brier": 0.05363838536928335,
+      "calibration_intercept": -0.5286571438209691,
+      "calibration_slope": 0.8009787427619468,
+      "default_rate": 0.05776666666666667,
+      "defaults": 6932,
+      "log_loss": 0.21319342139256545,
+      "mean_predicted": 0.05805071441081438,
+      "n": 120000,
+      "pr_auc": 0.10125538851220824,
+      "roc_auc": 0.6504285857495107
+    }
+  },
+  {
+    "artifact": "models/phase5/hazard_competing_risks.joblib",
+    "artifact_sha256": "bb7f7d75fd817a6d68c99e5d2192067ecd842a482d29ab2ba2f21190866a3c5c",
+    "calibration": "isotonic",
+    "family": "discrete_time_competing_risks_multinomial_logit",
+    "features": {
+      "categorical": [
+        "RevolverStatus",
+        "ProcessingMethod",
+        "BorrState",
+        "ProjectState",
+        "BusinessType",
+        "FranchiseStatus"
+      ],
+      "log_numeric": [
+        "GrossApproval",
+        "SBAGuaranteedApproval"
+      ],
+      "numeric": [
+        "GrossApproval",
+        "SBAGuaranteedApproval"
+      ]
+    },
+    "id": "hazard_competing_risks",
+    "notes": "Phase 5: five-year cumulative incidence of charge-off from a discrete-time competing-risks model; same calibration protocol as the champion; not promoted",
+    "params": {
+      "alpha": 1.0,
+      "max_years": 10
+    },
+    "status": "challenger",
+    "stress": {
+      "brier": 0.041014668489451046,
+      "calibration_intercept": -1.7789300886486723,
+      "calibration_slope": 0.4510087028131849,
+      "default_rate": 0.04243416956425951,
+      "defaults": 4430,
+      "log_loss": 0.17719598951769575,
+      "mean_predicted": 0.05163717704702663,
+      "n": 104397,
+      "pr_auc": 0.05198539463370894,
+      "roc_auc": 0.5513538338983693
+    },
+    "test_exploratory": {
+      "brier": 0.034642829309881926,
+      "calibration_intercept": -1.7003460921561144,
+      "calibration_slope": 0.5363144975903319,
+      "default_rate": 0.03550556201228624,
+      "defaults": 4277,
+      "log_loss": 0.15568133773054135,
+      "mean_predicted": 0.04987736243314461,
+      "n": 120460,
+      "pr_auc": 0.044807241141128794,
+      "roc_auc": 0.5565665495689681
+    },
+    "test_protocol": "FY2012-2014 outcomes were inspected during the Phase 2 diagnosis; reported as exploratory, never used for any decision.",
+    "training_window": [
+      1991,
+      2008
+    ],
+    "validation": {
+      "brier": 0.05353237491155501,
+      "calibration_intercept": -0.5494539982878822,
+      "calibration_slope": 0.7957303563197689,
+      "default_rate": 0.05776666666666667,
+      "defaults": 6932,
+      "log_loss": 0.21393320455409873,
+      "mean_predicted": 0.05828674833893778,
+      "n": 120000,
+      "pr_auc": 0.10648821288829352,
+      "roc_auc": 0.6316937107698454
+    }
+  },
+  {
     "artifact": "models/phase3/lightgbm_full.joblib",
     "artifact_sha256": "e608d1eea0f9b6743644853a5d1899e42f15f024ccf4751d7d88053b7a5a21cd",
     "calibration": "isotonic",

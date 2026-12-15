@@ -1,0 +1,84 @@
+{
+  "model_id": "hazard_competing_risks",
+  "as_of_date": "2026-09-30",
+  "time_origin": "FirstDisbursementDate",
+  "interval": "calendar loan year (start + (k-1) years, start + k years]",
+  "events": {
+    "1": "charge-off (ChargeOffDate; observed proxy for default)",
+    "2": "paid in full (PaidInFullDate; timing distorted, see quality)"
+  },
+  "max_years": 10,
+  "horizons": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10
+  ],
+  "training_window": [
+    1991,
+    2008
+  ],
+  "training_loans": 858505,
+  "person_period_rows": 5635031,
+  "converged": true,
+  "iterations": [
+    81
+  ],
+  "invalid_timing_loans": 612,
+  "label_identity_max_abs_diff": 6.938893903907228e-18,
+  "calibration": {
+    "chosen": "isotonic",
+    "oof_log_loss": {
+      "none": 0.2537588770035705,
+      "platt": 0.21696212566504236,
+      "isotonic": 0.21393320455409873
+    }
+  },
+  "five_year_metrics_calibrated": {
+    "validation": {
+      "n": 120000,
+      "defaults": 6932,
+      "default_rate": 0.05776666666666667,
+      "mean_predicted": 0.05828674833893778,
+      "roc_auc": 0.6316937107698454,
+      "pr_auc": 0.10648821288829352,
+      "brier": 0.05353237491155501,
+      "log_loss": 0.21393320455409873,
+      "calibration_intercept": -0.5494539982878822,
+      "calibration_slope": 0.7957303563197689
+    },
+    "test": {
+      "n": 120460,
+      "defaults": 4277,
+      "default_rate": 0.03550556201228624,
+      "mean_predicted": 0.04987736243314461,
+      "roc_auc": 0.5565665495689681,
+      "pr_auc": 0.044807241141128794,
+      "brier": 0.034642829309881926,
+      "log_loss": 0.15568133773054135,
+      "calibration_intercept": -1.7003460921561144,
+      "calibration_slope": 0.5363144975903319
+    },
+    "stress": {
+      "n": 104397,
+      "defaults": 4430,
+      "default_rate": 0.04243416956425951,
+      "mean_predicted": 0.05163717704702663,
+      "roc_auc": 0.5513538338983693,
+      "pr_auc": 0.05198539463370894,
+      "brier": 0.041014668489451046,
+      "log_loss": 0.17719598951769575,
+      "calibration_intercept": -1.7789300886486723,
+      "calibration_slope": 0.4510087028131849
+    }
+  },
+  "bootstrap": {
+    "replicates": 500,
+    "block": "approval month",
+    "strata": "approval year"
+  },
+  "runtime_seconds": 458.2,
+  "evidence": "Measured"
+}

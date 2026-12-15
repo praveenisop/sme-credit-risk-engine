@@ -1,0 +1,5 @@
+window,pif_loans,pif_on_2005_batch_dates,pif_batch_share,pif_month_end_share,pif_timing_invalid,chgoff_timing_invalid,evidence
+development,684529,276266,0.40358553107319045,0.9580777439670196,569,0,Measured
+validation,107813,0,0.0,0.9909936649569161,42,0,Measured
+test,112653,0,0.0,1.0,1,0,Measured
+stress,96478,0,0.0,1.0,0,0,Measured
