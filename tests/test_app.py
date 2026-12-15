@@ -25,6 +25,12 @@ PAGES = [
     "portfolio",
     "monitoring",
     "docs",
+    # Phase 5 pages
+    "validation",
+    "survival",
+    "bayes_diag",
+    "stress",
+    "governance",
 ]
 
 
@@ -184,6 +190,6 @@ def test_bundled_models_hold_parameters_not_loan_rows():
     # files may be published only because they contain no loan-level data.
     import joblib
 
-    for name in ("lightgbm_full.joblib", "bayes_hierarchical_primary.joblib"):
+    for name in ("lightgbm_full.joblib",):
         found = list(_large_objects(joblib.load(ASSETS / name)))
         assert found == [], f"{name}: {found}"

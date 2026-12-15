@@ -114,7 +114,7 @@ def render(bundle) -> None:
         f"""
 - **Outcome leakage removed.** `TermInMonths` encodes the outcome: 91% of defaulted loans have a
   term that is not a whole number of years, against 15–23% of others, and alone it scores ROC-AUC
-  0.93. It is excluded, and a leakage screen now stops any run where one feature exceeds 0.80.
+  0.927. It is excluded, and a leakage screen now stops any run where one feature exceeds 0.80.
 - **Era-coded fields removed.** `CollateralInd` reverses its association with default between eras,
   and `BusinessAge` changes its category coding. Both are excluded.
 - **Base-rate shift.** Default rates were 22–28% for FY2006–08 approvals and

@@ -48,3 +48,18 @@ def test_bundle_privacy_check_rejects_small_cells(tmp_path):
 def test_tables_without_count_columns_are_untouched():
     df = pd.DataFrame({"window": ["validation"], "psi": [0.02]})
     pd.testing.assert_frame_equal(suppress_small_cells(df), df)
+
+
+def test_phase5_count_columns_guard_outcomes():
+    import pandas as pd
+
+    from sme_credit.disclosure import small_cell_violations
+
+    for count in ("loans", "n", "rows"):
+        bad = pd.DataFrame({count: [10, 5000], "observed_rate": [1.0, 0.05]})
+        assert small_cell_violations(bad), count
+        ok = pd.DataFrame({count: [10, 5000], "observed_rate": [None, 0.05]})
+        assert not small_cell_violations(ok), count
+    # Model outputs (not outcomes) may be shown for small pooled groups.
+    pooled = pd.DataFrame({"loans": [10], "mean_pd": [0.05], "el_lender": [1.0]})
+    assert not small_cell_violations(pooled)

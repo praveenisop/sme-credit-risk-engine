@@ -7,7 +7,6 @@ import streamlit as st
 
 from sme_credit.app_support import (
     ILLUSTRATIVE,
-    bayes_interval,
     borrower_frame,
     explain_one,
     option_lists,
@@ -98,21 +97,13 @@ def render(bundle) -> None:
         "share": share,
     }
 
-    c = st.columns(3)
+    c = st.columns(2)
     c[0].metric("Calibrated 5-year PD", pct(out["pd_calibrated"], 2))
     c[1].metric(
         "Raw model PD",
         pct(out["pd_raw"], 2),
         help="Before the validation-fitted calibration",
     )
-    if bundle.bayes is not None:
-        b = bayes_interval(bundle.bayes[0], inputs)
-        c[2].metric(
-            "Bayesian 90% credible interval",
-            f"{pct(b['lo'], 1)} – {pct(b['hi'], 1)}",
-            help="Posterior uncertainty of the hierarchical challenger (banded inputs, state "
-            "partially pooled), after its own validation calibration.",
-        )
     st.caption(
         "The PD is a model output (**Measured** model, **Illustrative** input). "
         f"Model: {model_label(bundle.champion_id)} · artifact SHA-256 {meta['artifact_sha256'][:12]}…"

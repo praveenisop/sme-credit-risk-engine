@@ -10,6 +10,9 @@
 ccf = 1.0
 
 [lgd]
+# Terminology: "LGD" here fills the loss-given-default slot of EL = PD x LGD x EAD.
+# It is either a measured severity proxy or an assumed value. Neither is economic LGD
+# (no recoveries, workout costs or discounting are observed).
 # "severity_proxy": Measured charge-off severity (charge-off / approved amount,
 #   amount-weighted, primary training window FY1991-2003), read from the file below.
 #   It already contains the balance-at-default share, so it must be paired with
@@ -30,7 +33,11 @@ adverse = { pd_logit_shift = 0.5, lgd_add = 0.05 }
 severe = { pd_logit_shift = 1.0, lgd_add = 0.10 }
 
 [economics]
-# One-horizon expected profit per loan. All Assumptions (illustrative values).
+# Expected profit per loan over the expected life. All Assumptions (illustrative values).
+# The PD model predicts five-year cumulative default; PD is converted to the loan life
+# with a constant-hazard assumption (engine.loan_life_pd). Annual figures divide by the
+# expected life; cumulative figures are over the life or the five-year horizon as labelled.
+pd_horizon_years = 5.0
 annual_rate = 0.11
 funding_cost = 0.05
 expected_life_years = 3.0

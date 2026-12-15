@@ -151,9 +151,12 @@ Everything else on this page is an **Assumption** you can change. This is not an
 **Why break-even PD.** Expected profit is linear in PD:
 $\Pi(\text{PD}) = A - B\cdot\text{PD}$ with $A = L\,C - \text{origination}$ and
 $B = \text{LGD}\cdot\text{EAD} + L(1-t)\,C$, where $C$ is net carry per year (margin minus capital and
-servicing cost), $L$ the expected life and $t$ the share of life a defaulting loan earns. So the decision
-is "approve iff PD < $A/B$". The PD model ranks and sizes risk; the price, the loss severity and the costs
-decide where the line goes. The same PD can be profitable at one price and loss-making at another.
+servicing cost), $L$ the expected life and $t$ the share of life a defaulting loan earns. The model's PD
+is a five-year cumulative probability. It is converted to the loan-life PD, $1-(1-\text{PD})^{L/5}$
+(constant-hazard **Assumption**), so expected loss covers the same years as the carry. The break-even
+PD above is on the five-year scale, so it can be compared with the model's PD directly.
+The PD model ranks and sizes risk; the price, the loss severity and the costs decide where the line goes.
+The same PD can be profitable at one price and loss-making at another.
 """
     )
 

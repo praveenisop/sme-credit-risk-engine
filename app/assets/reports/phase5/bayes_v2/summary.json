@@ -1,0 +1,244 @@
+{
+  "model_id": "bayes_hierarchical_primary_v2",
+  "model": "same as bayes_hierarchical_primary (v1); sampling settings changed",
+  "sampling": {
+    "tune": 3000,
+    "draws": 2000,
+    "chains": 4,
+    "target_accept": 0.95
+  },
+  "training_window": [
+    1991,
+    2003
+  ],
+  "training_loans": 469233,
+  "cells": 15017,
+  "factors": [
+    "size_band",
+    "guarantee_band",
+    "BusinessType",
+    "RevolverStatus",
+    "FranchiseStatus",
+    "ProcessingMethod"
+  ],
+  "partially_pooled": "BorrState",
+  "prior_sensitivity": {
+    "default": {
+      "prior_beta_sd": 1.0,
+      "prior_sigma_sd": 0.5,
+      "seconds": 446.3,
+      "diagnostics": {
+        "max_r_hat": 1.0067758677554823,
+        "min_ess_bulk": 531.967582879852,
+        "min_ess_tail": 771.2089751803716,
+        "divergences": 0,
+        "draws_total": 8000
+      },
+      "sampler": {
+        "bfmi_min": 0.7469931019759651,
+        "divergences": 0,
+        "step_size_mean": 0.09719590159635695,
+        "max_treedepth_hits": 0,
+        "tree_depth_max": 8
+      },
+      "verdict": {
+        "checks": {
+          "max R-hat < 1.01": true,
+          "min bulk ESS >= 400": true,
+          "min tail ESS >= 400": true,
+          "no divergences": true,
+          "energy BFMI >= 0.3": true
+        },
+        "converged": true
+      },
+      "sigma_mean": 0.3223461686367392,
+      "sigma_90": [
+        0.2747155460170065,
+        0.38240944323430426
+      ],
+      "validation_raw": {
+        "n": 120000,
+        "defaults": 6932,
+        "default_rate": 0.05776666666666667,
+        "mean_predicted": 0.09518667433892275,
+        "roc_auc": 0.6743621620922866,
+        "pr_auc": 0.11313337982280157,
+        "brier": 0.05625539148418379,
+        "log_loss": 0.22178305313369456,
+        "calibration_intercept": -1.0996536289943124,
+        "calibration_slope": 0.7368811039830315
+      },
+      "prior_predictive": {
+        "draws": 500,
+        "portfolio_default_rate_q05_q50_q95": [
+          0.008053248599309937,
+          0.12013434690228522,
+          0.593923168234117
+        ],
+        "share_of_cells_with_rate_above_50pct_mean": 0.15917866418059531,
+        "observed_training_rate": 0.07494997154931558,
+        "reading": "The priors should allow, but not force, the observed rate."
+      }
+    },
+    "tight": {
+      "prior_beta_sd": 0.5,
+      "prior_sigma_sd": 0.25,
+      "seconds": 440.8,
+      "diagnostics": {
+        "max_r_hat": 1.0090072743762077,
+        "min_ess_bulk": 396.03871426391294,
+        "min_ess_tail": 696.9519551632618,
+        "divergences": 0,
+        "draws_total": 8000
+      },
+      "sampler": {
+        "bfmi_min": 0.7230708114478902,
+        "divergences": 0,
+        "step_size_mean": 0.09619791123246178,
+        "max_treedepth_hits": 0,
+        "tree_depth_max": 8
+      },
+      "verdict": {
+        "checks": {
+          "max R-hat < 1.01": true,
+          "min bulk ESS >= 400": false,
+          "min tail ESS >= 400": true,
+          "no divergences": true,
+          "energy BFMI >= 0.3": true
+        },
+        "converged": false
+      },
+      "sigma_mean": 0.31663671606630367,
+      "sigma_90": [
+        0.27067659375527603,
+        0.3723050364859658
+      ],
+      "validation_raw": {
+        "n": 120000,
+        "defaults": 6932,
+        "default_rate": 0.05776666666666667,
+        "mean_predicted": 0.09514569439807104,
+        "roc_auc": 0.6740007184040178,
+        "pr_auc": 0.11283045140286309,
+        "brier": 0.05626158309511156,
+        "log_loss": 0.2218262341160121,
+        "calibration_intercept": -1.1018407930310878,
+        "calibration_slope": 0.7356769940405852
+      }
+    },
+    "wide": {
+      "prior_beta_sd": 2.5,
+      "prior_sigma_sd": 1.0,
+      "seconds": 437.0,
+      "diagnostics": {
+        "max_r_hat": 1.0065981657017304,
+        "min_ess_bulk": 568.2078785529416,
+        "min_ess_tail": 940.9510389637003,
+        "divergences": 0,
+        "draws_total": 8000
+      },
+      "sampler": {
+        "bfmi_min": 0.7507443466445286,
+        "divergences": 0,
+        "step_size_mean": 0.09206256870100345,
+        "max_treedepth_hits": 0,
+        "tree_depth_max": 8
+      },
+      "verdict": {
+        "checks": {
+          "max R-hat < 1.01": true,
+          "min bulk ESS >= 400": true,
+          "min tail ESS >= 400": true,
+          "no divergences": true,
+          "energy BFMI >= 0.3": true
+        },
+        "converged": true
+      },
+      "sigma_mean": 0.3202117620104137,
+      "sigma_90": [
+        0.2747399328443045,
+        0.37527950335451804
+      ],
+      "validation_raw": {
+        "n": 120000,
+        "defaults": 6932,
+        "default_rate": 0.05776666666666667,
+        "mean_predicted": 0.09526461933914004,
+        "roc_auc": 0.674175938118197,
+        "pr_auc": 0.11299014868288983,
+        "brier": 0.056283157814869464,
+        "log_loss": 0.22187350343778425,
+        "calibration_intercept": -1.1046575338246838,
+        "calibration_slope": 0.7347897028640852
+      }
+    }
+  },
+  "calibration": "isotonic",
+  "calibration_oof_log_loss": {
+    "none": 0.22178305313369456,
+    "platt": 0.21512355458265575,
+    "isotonic": 0.21319342139256545
+  },
+  "windows_calibrated": {
+    "validation": {
+      "n": 120000,
+      "defaults": 6932,
+      "default_rate": 0.05776666666666667,
+      "mean_predicted": 0.05805071441081438,
+      "roc_auc": 0.6504285857495107,
+      "pr_auc": 0.10125538851220824,
+      "brier": 0.05363838536928335,
+      "log_loss": 0.21319342139256545,
+      "calibration_intercept": -0.5286571438209691,
+      "calibration_slope": 0.8009787427619468
+    },
+    "test": {
+      "n": 120460,
+      "defaults": 4277,
+      "default_rate": 0.03550556201228624,
+      "mean_predicted": 0.051351386546617216,
+      "roc_auc": 0.6063711688491819,
+      "pr_auc": 0.048830264164150296,
+      "brier": 0.03459439317934548,
+      "log_loss": 0.15432070905427014,
+      "calibration_intercept": -1.2588410664974379,
+      "calibration_slope": 0.6917424173964136
+    },
+    "stress": {
+      "n": 104397,
+      "defaults": 4430,
+      "default_rate": 0.04243416956425951,
+      "mean_predicted": 0.053201916879812086,
+      "roc_auc": 0.6093544233028051,
+      "pr_auc": 0.05773765700284897,
+      "brier": 0.04073527242260738,
+      "log_loss": 0.174303434249512,
+      "calibration_intercept": -1.0232034575080746,
+      "calibration_slope": 0.7189264542645756
+    }
+  },
+  "category_coverage": {
+    "validation": {
+      "rows": 120000,
+      "unseen_state_share": 8.333333333333334e-06,
+      "processing_other_share": 0.08959166666666667
+    },
+    "test": {
+      "rows": 120460,
+      "unseen_state_share": 8.301510874979247e-06,
+      "processing_other_share": 0.14864685372737838
+    },
+    "stress": {
+      "rows": 104397,
+      "unseen_state_share": 0.0,
+      "processing_other_share": 0.16495684741898714
+    }
+  },
+  "ppc_inside_90_share": {
+    "ApprovalFY": 0.0,
+    "BusinessType": 0.3076923076923077,
+    "ProcessingMethod_band": 0.4090909090909091,
+    "size_band": 0.25
+  },
+  "promotion": "not promoted: challenger only; selection rule unchanged"
+}

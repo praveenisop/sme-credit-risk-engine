@@ -13,8 +13,31 @@ import pandas as pd
 MIN_CELL = 500
 
 # count column -> outcome columns that must be blank when the count is small
+_OUTCOMES = (
+    "observed_rate",
+    "observed_lo",
+    "observed_hi",
+    "observed",
+    "defaults",
+    "observed_defaults",
+    "observed_default_rate",
+    "oe_ratio",
+    "citl",
+    "roc_auc",
+    "cif_default",
+    "cif_repay",
+    "realised_chargeoff_rate_gross",
+    "cohort_default_rate",
+    "cohort_loss_rate_proxy",
+    "realised_loss_rate_proxy",
+)
 RULES: dict[str, tuple[str, ...]] = {
     "training_loans": ("training_rate",),
+    # Phase 5: every count column used by an aggregate table guards the outcome
+    # columns published beside it.
+    "loans": _OUTCOMES,
+    "n": _OUTCOMES,
+    "rows": _OUTCOMES,
 }
 
 
