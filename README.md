@@ -22,7 +22,7 @@ Champion: **LightGBM trained on FY1991–2008, isotonic calibration**. The calib
 
 | Window | ROC-AUC [95% CI] | Log loss | Brier | Mean PD vs observed |
 |---|---|---|---|---|
-| Validation FY2009–11 (out-of-fold calibrated; all decisions) | 0.676 [0.670, 0.683]; raw 0.695 | 0.2097 | 0.0531 | 5.76% vs 5.78% |
+| Validation FY2009–11 (out-of-fold calibrated; all decisions) | 0.676 [0.664, 0.687] (approval-month block bootstrap; `reports/phase5/validation/bootstrap_intervals.csv`); raw 0.695 | 0.2097 | 0.0531 | 5.76% vs 5.78% |
 | Test FY2012–14 (**exploratory**) | 0.607 [0.598, 0.617] | 0.1538 | 0.0346 | 4.84% vs 3.55% |
 | Stress FY2015–16 (informational) | 0.607 | 0.1743 | 0.0407 | 4.88% vs 4.24% |
 
@@ -34,11 +34,12 @@ The test outcomes were inspected during an earlier diagnosis, so test results ar
 - **Era-coded fields removed.** `CollateralInd` reverses its association with default between eras, and `BusinessAge` changes its coding ([docs/phase2_diagnosis.md](docs/phase2_diagnosis.md)).
 - **A moving base rate.** Five-year default rates fall from 22–28% for FY2006–08 approvals to 3.3–4.3% for FY2012–16. Calibration fixes the FY2009–11 level, but later cohorts are over-predicted.
 - **Modest ranking power.** The honest inputs are loan attributes known at approval, without borrower financials.
-- **Economics drive the decision.** Under the illustrative assumptions in `configs/risk.toml`, the SBA guarantee lowers the lender's loss severity so far that most declines are small loans whose fixed costs exceed their margin.
+- **Economics drive the decision.** Under the stated illustrative assumptions in `configs/risk.toml`, the SBA guarantee lowers the lender's loss severity. Every declined loan in the validation, test and stress windows is under $100,000 (median $10,000), and for 70–74% of declines the break-even PD is zero, so fixed origination and servicing costs decide them rather than the PD model. This depends entirely on those assumptions (`reports/phase8/decline_size_check.csv`).
 - **Bayesian challenger.**
-  - State effects are partially pooled, with σ ≈ 0.32 under all three priors, and there are no divergences.
-  - R-hat reaches 1.027, so its intervals are approximate.
-  - Its calibrated validation log loss is 0.2132, against the champion's 0.2097.
+  - State effects are partially pooled, with σ ≈ 0.32 under every prior, and there are no divergences.
+  - v1 (Phase 3) reaches R-hat 1.027 under the tight prior. v2 (Phase 5, longer sampling) reaches 1.007 under the default prior and 1.009 under the tight prior, which fails the bulk-ESS rule (396 < 400). The model stays a challenger. The v1 posterior fails the convergence rule (max R-hat 1.022, bulk ESS 201). It was removed from the application bundle in Phase 8 and is kept as research evidence in `models/phase3/` (local, git-ignored) and in the published history, so the app shows no Bayesian interval.
+  - Out of time, the posterior predictive interval covers no BusinessType or size-band level (one ProcessingMethod band in validation), so segment-level PDs from this model are not reliable without further work.
+  - Its calibrated validation log loss is 0.2132 (v1 and v2), against the champion's 0.2097.
 
 ## Architecture
 
@@ -55,7 +56,7 @@ flowchart LR
     subgraph repo["Published in the repository"]
         F[reports/: metrics, SHAP,<br/>drift, ablation, registry]
         I[Risk engine outputs:<br/>EL, scenarios, decisions]
-        J[app/assets: aggregates +<br/>2 models, SHA-256 manifest]
+        J[app/assets: aggregates +<br/>1 model, SHA-256 manifest]
         K[Streamlit app]
     end
     E --> F
@@ -161,12 +162,13 @@ The tests cover:
 
 - **Data.** The SBA 7(a) FOIA data is published by the US Small Business Administration at [data.sba.gov](https://data.sba.gov/dataset/7a-504-foia). Licence notes, and what is NOT VERIFIED about them, are in [data/raw/README.md](data/raw/README.md).
 - **Privacy.** This repository contains no loan-level records and no borrower identifiers.
+- **AI assistance.** The code and documentation were developed with Claude Code, an AI coding tool, under the direction and review of the project owner. See [docs/AI_ASSISTANCE.md](docs/AI_ASSISTANCE.md).
 - **Licence.** The code and documentation are released under the [MIT licence](LICENSE). The SBA data is not part of this repository and is not covered by that licence; its terms are described in [data/raw/README.md](data/raw/README.md).
 
 ## Not done
 
-- Discrete-time hazard and competing-risks models.
 - Customer lifetime value.
 - A post-2009 interest-rate sensitivity.
 - A fairness analysis.
-- A longer Bayesian run to bring R-hat below 1.01.
+- A Bayesian model that passes every convergence rule under all three priors (the tight prior fails the bulk-ESS rule), and a segment-level fit out of time.
+- Out-of-time recalibration. The observed charge-off rate falls after FY2009 while the champion's mean PD stays roughly flat, and no matured out-of-sample cohort exists to refit the calibrator without using the test window. The champion is unchanged and this is documented as a limitation.

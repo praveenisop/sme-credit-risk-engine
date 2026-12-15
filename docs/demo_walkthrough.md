@@ -32,7 +32,7 @@ A route through the app for a technical reviewer. Start it locally with `uv run 
 
 - Keep the illustrative defaults and press **Estimate PD**.
 - The **waterfall** shows each feature's contribution to the raw log-odds.
-- The **Bayesian 90% interval** shows parameter uncertainty. Switch the borrower state from CA to a territory with very few loans (for example AS): the interval widens because partial pooling has little data for it.
+- The bundled app shows **no Bayesian interval**. The v1 posterior failed the convergence rule and was removed from the bundle in Phase 8 (see `docs/model_card.md`, Bayesian section). The interval-widening example (a territory with very few loans, such as AS) therefore cannot be shown in the app; the Bayesian diagnostics page still shows the reports.
 
 ## 6. Expected-loss calculator (2 minutes)
 
@@ -44,7 +44,7 @@ A route through the app for a technical reviewer. Start it locally with `uv run 
 ## 7. Portfolio, monitoring and documentation (1.5 minutes)
 
 - **Portfolio:** the expected-loss back-test against the realised charge-off proxy, by cohort. Under-predicted in FY2009, over-predicted afterwards.
-- **Monitoring:** score PSI is small (0.02–0.04), but the calibration gap is large. Stable PSI does not mean stable calibration. `ProcessingMethod` PSI is above 3 because of new programme types. The Bayesian diagnostics table shows the R-hat caveat.
+- **Monitoring:** score PSI is small (0.02–0.04), but the calibration gap is large. Stable PSI does not mean stable calibration. `ProcessingMethod` is a structural feature: its category mix changes (total-variation distance 0.24–0.35 across cohorts, Measured), so its structural state is RED. This is reported separately and does not set the overall state. The legacy PSI for that feature is not interpretable because of vanished training levels. The Bayesian diagnostics table shows the R-hat caveat.
 - **Documentation:** the responsible-use statement, the model card and the full limitations list.
 
 ## Questions a reviewer may ask
