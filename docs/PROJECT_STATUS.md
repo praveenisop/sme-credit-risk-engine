@@ -29,12 +29,14 @@ Stage numbers follow the project roadmap below. They are not reused or renumbere
 | 3 | Baseline default model (logistic regression) with temporal validation | **Complete.** v1/v2 baselines diagnosed and superseded (they used the leaky `TermInMonths`). Regularised logistic regression is now a finalist in the Stage 3–5 experiment registry. |
 | 4 | Probability calibration and calibration metrics | **Complete.** Platt and isotonic, chosen by leave-one-approval-year-out log loss within validation. |
 | 5 | Gradient boosting and comparison against the baseline | **Complete.** LightGBM champion (full window, isotonic). |
-| 6, 7, 11 | Hazard, competing risks, customer lifetime value | **Not started.** |
+| 6 | Discrete-time hazard | **Complete as a challenger, not promoted.** Discrete-time multinomial-logit hazard model, five-year CIF calibrated and compared with the champion (Phase 5 workstream C; see [survival_analysis.md](survival_analysis.md)). |
+| 7 | Competing risks: default, repayment, remaining open | **Partial.** Default and repayment are competing events. Open (`EXEMPT`) loans are censored only in a sensitivity. Cancellation is not modelled (no exit date). Repayment hazards are reported, not interpreted (2005 batch dates). |
+| 11 | Customer lifetime value | **Not started.** |
 | 8 | Explainability and reason codes | **Complete.** TreeSHAP / linear contributions, ablation, NAICS sensitivity. |
 | 9 | Expected loss and decision logic | **Complete** with a Measured severity proxy and labelled Assumptions. Not IFRS 9. |
-| 10 | Bayesian hierarchical modelling | **Complete** as a challenger (PyMC). Convergence caveat: R-hat up to 1.027. |
+| 10 | Bayesian hierarchical modelling | **Complete** as a challenger (PyMC). Convergence caveat: v1 R-hat up to 1.027 (not served); v2 passes under the default and wide priors and fails the bulk-ESS rule under the tight prior (396 < 400). Neither is promoted. |
 | 12 | Streamlit app | **Built and tested locally.** Not deployed; deployment needs your accounts. |
-| 13 | Monitoring and governance | **Partial.** PSI drift tables, model card, registry, CI workflow. No live monitoring. |
+| 13 | Monitoring and governance | **Partial.** Historical replay with PSI on predictive features (seen levels) and total-variation distance on structural features, model card, registry, CI workflow. No live monitoring. |
 
 No monthly panel has been built. Measured performance below is not evidence of generalisation beyond the SBA 7(a) data, and in particular not to UK or German SME lending.
 
@@ -48,12 +50,13 @@ Decided by you on 2026-12-14: primary training window FY1991–2003, full window
 
 | Window | ROC-AUC [95% CI] | Log loss | Brier | Mean PD | Observed |
 |---|---|---|---|---|---|
-| Validation (out-of-fold calibrated) | 0.6764 [0.6696, 0.6826] (raw 0.6948) | 0.2097 | 0.0531 | 5.76% | 5.78% |
-| Test (exploratory) | 0.6073 [0.5982, 0.6165] | 0.1538 | 0.0346 | 4.84% | 3.55% |
+| Validation (out-of-fold calibrated) | 0.6764 [0.6576, 0.6886] (refit-calibrator interval) | 0.2097 | 0.0531 | 5.76% | 5.78% |
+| Test (exploratory) | 0.6073 [0.5950, 0.6196] | 0.1538 | 0.0346 | 4.84% | 3.55% |
 | Stress (informational) | 0.6070 | 0.1743 | 0.0407 | 4.88% | 4.24% |
 
-- **Bayesian challenger:** calibrated validation log loss 0.2132, so it is not the champion. 0 divergences; R-hat up to 1.027 (above the strict 1.01); prior-insensitive. The posterior predictive check misses all 21 yearly counts, because the model has no time term.
-- **Risk engine (`reports/phase4/`):** EL = PD × LGD × EAD.
+- **Bayesian challenger:** calibrated validation log loss 0.2132, so it is not the champion. v1 (Phase 3) reaches R-hat 1.022 and is no longer served. v2 (Phase 5, longer sampling) has 0 divergences and passes the convergence rule under the default prior (R-hat 1.0068, bulk ESS 532) and the wide prior, but fails under the tight prior (R-hat 1.0090, bulk ESS 396). Not promoted. The posterior predictive check misses all 21 yearly counts, because the model has no time term.
+- **Out-of-time calibration (Phase 6):** the champion's mean PD is flat at about 4.8–6.4% while the observed rate falls. No recalibration was made (no matured holdout; re-fitting after seeing test outcomes would be test-tuning). Documented as a limitation.
+- **Risk engine (`reports/phase4/`, re-run in Phase 6):** EL = PD × LGD × EAD, where LGD is a measured severity proxy (not economic LGD) or an Assumption. The five-year PD is converted to a three-year life PD (constant hazard, Assumption) before expected loss and profit. The superseded one-horizon outputs are in `reports/phase4_superseded_one_horizon/`.
   - LGD uses the Measured severity proxy 0.626 (charge-off ÷ approval, amount-weighted FY1991–2003). It is not economic LGD.
   - EAD uses CCF 1.0 (Assumption). All pricing and cost inputs are Assumptions.
   - Gross EL back-test: 1.7–2.0% predicted against 1.1–2.9% realised proxy by cohort.
@@ -198,7 +201,7 @@ Confusion matrix at the validation threshold:
 
 Other facts:
 - Class weighting (`balanced`) lowers validation ROC-AUC to 0.642–0.645 and worsens log loss to about 1.0. Unweighted models give 0.673–0.676. The unweighted model is selected.
-- Unseen categories: only ProcessingMethod, with 207 rows (validation), 11,319 (test) and 15,550 (stress). Other categories had none. Inference maps them to the reference level.
+- Unseen categories: only ProcessingMethod, with 207 rows (validation), 11,319 (test) and 15,550 (stress). Other categories had none. For the logistic models, inference maps them to all-zero dummy columns (equivalent to the reference level). The LightGBM champion instead receives them as missing values, routed by the learned split direction.
 - All candidates converged (38–99 iterations).
 - **Collinearity limitation:** BorrState = VI and ProjectState = VI are identical in every development row (they differ in one stress row). Their coefficients are therefore identical (−0.4592) and not separately identifiable. Predictions are unaffected. Regularised candidates may resolve this, but that has not been checked.
 
@@ -217,7 +220,8 @@ Tests and checks (2026-12-14):
 
 ## Not started
 
-- Discrete-time hazard (Stage 6), competing risks (Stage 7), customer lifetime value (Stage 11).
+- Customer lifetime value (Stage 11).
+- Stage 7 "remaining open" as an explicit third outcome (only censoring is implemented) and cancellation as a competing event (no exit date in the data).
 - Public deployment (needs your GitHub and Streamlit Community Cloud accounts).
 - The post-2009 interest-rate sensitivity. The NAICS investigation was run as an ablation (adding NaicsSector lowers calibrated validation log loss by 0.0011).
 
@@ -246,4 +250,4 @@ The public history has seven commits: three for setup, tooling and data acquisit
 
 1. Create the public GitHub repository and push (steps in [deployment.md](deployment.md)). Confirm CI passes on GitHub.
 2. Deploy on Streamlit Community Cloud with Python 3.14 and open every page.
-3. Optional: a longer Bayesian run to bring R-hat below 1.01; Stages 6, 7 and 11.
+3. Optional: a Bayesian run that passes every convergence rule under all three priors (the tight prior of v2 fails bulk ESS); Stage 7 explicit "remaining open" outcome; Stage 11. Decided in Phase 8: the non-converged v1 Bayesian artefact is removed from the application bundle and kept as research evidence. Git history is not rewritten. The five-year-life economics sensitivity was run in Phase 7 (`reports/phase7/five_year_sensitivity/`).

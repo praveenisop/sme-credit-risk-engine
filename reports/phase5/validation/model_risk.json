@@ -1,0 +1,60 @@
+{
+  "champion": "lightgbm_full",
+  "overall": "HIGH",
+  "dimensions": [
+    {
+      "dimension": "Data and target",
+      "evidence": "required data gates passed: True; outcome withheld for 5.8% of eligible loans (limit 10.0%); target is a charge-off proxy; paid-in-full batch dates on 23.3% of PIF rows (affects the survival analysis only)",
+      "rule": "gates fail or withheld share above the limit: HIGH; otherwise MEDIUM, because the charge-off target is a proxy",
+      "rating": "MEDIUM"
+    },
+    {
+      "dimension": "Feature leakage",
+      "evidence": "max single-feature validation ROC-AUC 0.661 (limit 0.80); TermInMonths excluded",
+      "rule": "any primary feature above the limit: HIGH, else LOW",
+      "rating": "LOW"
+    },
+    {
+      "dimension": "Discrimination",
+      "evidence": "lowest 95% lower bound of out-of-time ROC-AUC 0.595",
+      "rule": ">= 0.7: LOW; >= 0.6: MEDIUM; else HIGH",
+      "rating": "HIGH"
+    },
+    {
+      "dimension": "Calibration (out of time)",
+      "evidence": "O/E validation 1.00, test 0.73, stress 0.87",
+      "rule": "all in [0.8, 1.25]: LOW; all in [0.67, 1.5]: MEDIUM; else HIGH",
+      "rating": "MEDIUM"
+    },
+    {
+      "dimension": "Stability (population drift)",
+      "evidence": "max feature PSI 8.47 (ProcessingMethod, stress)",
+      "rule": "< 0.1: LOW; < 0.25: MEDIUM; else HIGH",
+      "rating": "HIGH"
+    },
+    {
+      "dimension": "Estimation uncertainty",
+      "evidence": "validation ROC-AUC 95% interval width 0.031",
+      "rule": "< 0.02: LOW; < 0.05: MEDIUM; else HIGH",
+      "rating": "MEDIUM"
+    }
+  ],
+  "rules": {
+    "withheld_share_high": 0.1,
+    "auc_low": 0.7,
+    "auc_medium": 0.6,
+    "oe_low": [
+      0.8,
+      1.25
+    ],
+    "oe_medium": [
+      0.67,
+      1.5
+    ],
+    "psi_low": 0.1,
+    "psi_medium": 0.25,
+    "auc_width_low": 0.02,
+    "auc_width_medium": 0.05
+  },
+  "evidence": "Rule-based rating of Measured evidence; rules are an Assumption"
+}

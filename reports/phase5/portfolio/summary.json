@@ -1,0 +1,48 @@
+{
+  "champion": "lightgbm_full",
+  "population": "each out-of-time window treated as one booked portfolio (Illustrative framing)",
+  "lgd_source": "Measured proxy (reports/phase4/severity_proxy.json, amount-weighted FY1991-2003)",
+  "gross_lgd": 0.6264168765212216,
+  "ccf": 1.0,
+  "guarantee_honoured": 1.0,
+  "economics": {
+    "annual_rate": 0.11,
+    "funding_cost": 0.05,
+    "expected_life_years": 3.0,
+    "default_timing": 0.5,
+    "origination_cost": 1500.0,
+    "servicing_cost_per_year": 250.0,
+    "capital_ratio": 0.08,
+    "cost_of_capital": 0.12,
+    "hurdle": 0.0,
+    "pd_horizon_years": 5.0
+  },
+  "horizon_conventions": {
+    "pd_model_horizon_years": 5.0,
+    "expected_life_years": 3.0,
+    "el_rate_columns": "five-year cumulative (PD_5 x LGD x EAD / EAD); *_annual_avg columns divide by the horizon (Assumption)",
+    "profit_and_raroc": "loan-life PD: 1-(1-PD_5)^(L/5) (constant hazard, Assumption); annual RAROC is lifetime return divided by capital-years",
+    "breakeven_pd": "reported on the five-year PD scale"
+  },
+  "stress_axes": {
+    "pd_logit_shift": [
+      -0.5,
+      0.0,
+      0.5,
+      1.0
+    ],
+    "lgd_add": [
+      0.0,
+      0.1,
+      0.2
+    ],
+    "guarantee_honoured": [
+      1.0,
+      0.9,
+      0.75,
+      0.5
+    ]
+  },
+  "segment_min_loans": 500,
+  "not_ifrs9": "No staging, no discounted lifetime ECL, no probability-weighted forward-looking scenarios. Not IFRS 9 and no compliance is claimed."
+}

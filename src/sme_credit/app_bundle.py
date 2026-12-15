@@ -44,10 +44,45 @@ TABLES = [
     "reports/phase4/sensitivity_grid.csv",
     "reports/phase4/decision_analysis.csv",
     "reports/phase4/summary.json",
+    # Phase 5 (institutional hardening): aggregates only
+    "reports/phase5/validation/summary.json",
+    "reports/phase5/validation/model_risk.json",
+    "reports/phase5/validation/metrics.csv",
+    "reports/phase5/validation/bootstrap_intervals.csv",
+    "reports/phase5/validation/paired_differences.csv",
+    "reports/phase5/validation/brier_skill.csv",
+    "reports/phase5/validation/reliability.csv",
+    "reports/phase5/validation/segment_calibration.csv",
+    "reports/phase5/validation/thresholds.csv",
+    "reports/phase5/validation/yearly.csv",
+    "reports/phase5/survival/summary.json",
+    "reports/phase5/survival/nonparametric_cif.csv",
+    "reports/phase5/survival/model_cif_vs_observed.csv",
+    "reports/phase5/survival/label_identity_check.csv",
+    "reports/phase5/survival/pif_timing_quality.csv",
+    "reports/phase5/survival/exempt_sensitivity.csv",
+    "reports/phase5/bayes_v2/summary.json",
+    "reports/phase5/bayes_v2/posterior_predictive_by_group.csv",
+    "reports/phase5/bayes_v2/interval_widths.csv",
+    "reports/phase5/portfolio/summary.json",
+    "reports/phase5/portfolio/el_breakdown.csv",
+    "reports/phase5/portfolio/stress_grid.csv",
+    "reports/phase5/portfolio/concentration.csv",
+    "reports/phase5/portfolio/decile_economics.csv",
+    "reports/phase5/portfolio/segment_el.csv",
+    "reports/phase5/portfolio/not_available.csv",
+    "reports/phase5/monitoring/summary.json",
+    "reports/phase5/monitoring/cohort_monitoring.csv",
+    "reports/phase5/monitoring/segment_alerts.csv",
+    "reports/phase5/monitoring/thresholds.csv",
+    "reports/phase5/monitoring/versions.json",
     "configs/risk.toml",
     "docs/model_card.md",
     "docs/responsible_use.md",
     "docs/limitations.md",
+    "docs/validation_report.md",
+    "docs/model_change_log.md",
+    "docs/validation_signoff_template.md",
 ]
 # Column names that would indicate loan-level or identifying content.
 FORBIDDEN_COLUMNS = {
@@ -86,10 +121,10 @@ def build(root: Path, dest: Path) -> dict:
         (root / "reports/phase3/results.json").read_text(encoding="utf-8")
     )
     champion = results["champion"]
-    models = [
-        f"models/phase3/{champion}.joblib",
-        "models/phase3/bayes_hierarchical_primary.joblib",
-    ]
+    # Only the served champion is bundled. The Bayesian v1 posterior failed the
+    # convergence rule and was removed from the bundle in Phase 8. It is kept as
+    # research evidence in models/phase3/ (see docs/model_artifacts.md).
+    models = [f"models/phase3/{champion}.joblib"]
 
     sources = [root / t for t in TABLES]
     missing = [str(s) for s in sources if not s.exists()]

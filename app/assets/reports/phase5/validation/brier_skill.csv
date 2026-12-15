@@ -1,0 +1,64 @@
+model,window,benchmark,feasible_forecast,brier_model,brier_benchmark,brier_skill_score,protocol,evidence
+lightgbm_full,validation,training_prior,True,0.053075164038427936,0.05968143974387557,0.11069229787013579,selection window; out-of-fold calibrated by approval year,Measured
+lightgbm_full,validation,last_matured_cohort,True,0.053075164038427936,0.05870264330009666,0.0958641544112454,selection window; out-of-fold calibrated by approval year,Measured
+lightgbm_full,validation,window_oracle,False,0.053075164038427936,0.0544296788888889,0.024885593266607997,selection window; out-of-fold calibrated by approval year,Measured
+lightgbm_primary,validation,training_prior,True,0.05389443083005408,0.05968143974387557,0.09696496831605583,selection window; out-of-fold calibrated by approval year,Measured
+lightgbm_primary,validation,last_matured_cohort,True,0.05389443083005408,0.05870264330009666,0.08190793803717289,selection window; out-of-fold calibrated by approval year,Measured
+lightgbm_primary,validation,window_oracle,False,0.05389443083005408,0.0544296788888889,0.009833753749079799,selection window; out-of-fold calibrated by approval year,Measured
+logistic_full,validation,training_prior,True,0.05324092368000168,0.05968143974387557,0.10791489098643603,selection window; out-of-fold calibrated by approval year,Measured
+logistic_full,validation,last_matured_cohort,True,0.05324092368000168,0.05870264330009666,0.0930404375859849,selection window; out-of-fold calibrated by approval year,Measured
+logistic_full,validation,window_oracle,False,0.05324092368000168,0.0544296788888889,0.021840202498969563,selection window; out-of-fold calibrated by approval year,Measured
+logistic_primary,validation,training_prior,True,0.05389720309100483,0.05968143974387557,0.09691851734297852,selection window; out-of-fold calibrated by approval year,Measured
+logistic_primary,validation,last_matured_cohort,True,0.05389720309100483,0.05870264330009666,0.08186071254961558,selection window; out-of-fold calibrated by approval year,Measured
+logistic_primary,validation,window_oracle,False,0.05389720309100483,0.0544296788888889,0.009782820857184293,selection window; out-of-fold calibrated by approval year,Measured
+bayes_hierarchical_primary,validation,training_prior,True,0.05363493632906655,0.05968143974387557,0.1013129616302445,selection window; out-of-fold calibrated by approval year,Measured
+bayes_hierarchical_primary,validation,last_matured_cohort,True,0.05363493632906655,0.05870264330009666,0.08632842894523907,selection window; out-of-fold calibrated by approval year,Measured
+bayes_hierarchical_primary,validation,window_oracle,False,0.05363493632906655,0.0544296788888889,0.014601272247898311,selection window; out-of-fold calibrated by approval year,Measured
+bayes_hierarchical_primary_v2,validation,training_prior,True,0.05363838536928335,0.05968143974387557,0.10125517079557966,selection window; out-of-fold calibrated by approval year,Measured
+bayes_hierarchical_primary_v2,validation,last_matured_cohort,True,0.05363838536928335,0.05870264330009666,0.08626967451745005,selection window; out-of-fold calibrated by approval year,Measured
+bayes_hierarchical_primary_v2,validation,window_oracle,False,0.05363838536928335,0.0544296788888889,0.014537905344267688,selection window; out-of-fold calibrated by approval year,Measured
+hazard_competing_risks,validation,training_prior,True,0.05353237491155501,0.05968143974387557,0.10303144258431807,selection window; out-of-fold calibrated by approval year,Measured
+hazard_competing_risks,validation,last_matured_cohort,True,0.05353237491155501,0.05870264330009666,0.08807556351611745,selection window; out-of-fold calibrated by approval year,Measured
+hazard_competing_risks,validation,window_oracle,False,0.05353237491155501,0.0544296788888889,0.016485564413591725,selection window; out-of-fold calibrated by approval year,Measured
+lightgbm_full,test,training_prior,True,0.03455284420278771,0.043218716203634176,0.20051201798811813,exploratory; outcomes previously inspected; never used for choices,Measured
+lightgbm_full,test,last_matured_cohort,True,0.03455284420278771,0.07797688522633783,0.5568835033293048,exploratory; outcomes previously inspected; never used for choices,Measured
+lightgbm_full,test,window_oracle,False,0.03455284420278771,0.034244917078477925,-0.00899190742976863,exploratory; outcomes previously inspected; never used for choices,Measured
+lightgbm_primary,test,training_prior,True,0.03480315745782305,0.043218716203634176,0.1947202389390612,exploratory; outcomes previously inspected; never used for choices,Measured
+lightgbm_primary,test,last_matured_cohort,True,0.03480315745782305,0.07797688522633783,0.5536734077438146,exploratory; outcomes previously inspected; never used for choices,Measured
+lightgbm_primary,test,window_oracle,False,0.03480315745782305,0.034244917078477925,-0.01630140841240224,exploratory; outcomes previously inspected; never used for choices,Measured
+logistic_full,test,training_prior,True,0.034396712091152415,0.043218716203634176,0.204124622094627,exploratory; outcomes previously inspected; never used for choices,Measured
+logistic_full,test,last_matured_cohort,True,0.034396712091152415,0.07797688522633783,0.5588857904324906,exploratory; outcomes previously inspected; never used for choices,Measured
+logistic_full,test,window_oracle,False,0.034396712091152415,0.034244917078477925,-0.004432629003791044,exploratory; outcomes previously inspected; never used for choices,Measured
+logistic_primary,test,training_prior,True,0.03474099668448586,0.043218716203634176,0.1961585225994159,exploratory; outcomes previously inspected; never used for choices,Measured
+logistic_primary,test,last_matured_cohort,True,0.03474099668448586,0.07797688522633783,0.5544705769710383,exploratory; outcomes previously inspected; never used for choices,Measured
+logistic_primary,test,window_oracle,False,0.03474099668448586,0.034244917078477925,-0.014486225937445862,exploratory; outcomes previously inspected; never used for choices,Measured
+bayes_hierarchical_primary,test,training_prior,True,0.03459253788487195,0.043218716203634176,0.19959358066348265,exploratory; outcomes previously inspected; never used for choices,Measured
+bayes_hierarchical_primary,test,last_matured_cohort,True,0.03459253788487195,0.07797688522633783,0.5563744591174332,exploratory; outcomes previously inspected; never used for choices,Measured
+bayes_hierarchical_primary,test,window_oracle,False,0.03459253788487195,0.034244917078477925,-0.010151019072330847,exploratory; outcomes previously inspected; never used for choices,Measured
+bayes_hierarchical_primary_v2,test,training_prior,True,0.03459439317934548,0.043218716203634176,0.1995506526305263,exploratory; outcomes previously inspected; never used for choices,Measured
+bayes_hierarchical_primary_v2,test,last_matured_cohort,True,0.03459439317934548,0.07797688522633783,0.5563506662399909,exploratory; outcomes previously inspected; never used for choices,Measured
+bayes_hierarchical_primary_v2,test,window_oracle,False,0.03459439317934548,0.034244917078477925,-0.010205196294289731,exploratory; outcomes previously inspected; never used for choices,Measured
+hazard_competing_risks,test,training_prior,True,0.03464282930988192,0.043218716203634176,0.19842993145250165,exploratory; outcomes previously inspected; never used for choices,Measured
+hazard_competing_risks,test,last_matured_cohort,True,0.03464282930988192,0.07797688522633783,0.5557295061308656,exploratory; outcomes previously inspected; never used for choices,Measured
+hazard_competing_risks,test,window_oracle,False,0.03464282930988192,0.034244917078477925,-0.011619599793222246,exploratory; outcomes previously inspected; never used for choices,Measured
+lightgbm_full,stress,training_prior,True,0.04073284694578698,0.048342619640497984,0.1574133290934876,informational; withheld-outcome share above the maturity limit,Measured
+lightgbm_full,stress,last_matured_cohort,True,0.04073284694578698,0.04174957869886442,0.02435310210938957,informational; withheld-outcome share above the maturity limit,Measured
+lightgbm_full,stress,window_oracle,False,0.04073284694578698,0.040633510817651174,-0.002444684846002909,informational; withheld-outcome share above the maturity limit,Measured
+lightgbm_primary,stress,training_prior,True,0.04098646879375707,0.048342619640497984,0.15216698849680166,informational; withheld-outcome share above the maturity limit,Measured
+lightgbm_primary,stress,last_matured_cohort,True,0.04098646879375707,0.04174957869886442,0.018278266006265254,informational; withheld-outcome share above the maturity limit,Measured
+lightgbm_primary,stress,window_oracle,False,0.04098646879375707,0.040633510817651174,-0.0086863765646501,informational; withheld-outcome share above the maturity limit,Measured
+logistic_full,stress,training_prior,True,0.04076963775801371,0.048342619640497984,0.15665228609457005,informational; withheld-outcome share above the maturity limit,Measured
+logistic_full,stress,last_matured_cohort,True,0.04076963775801371,0.04174957869886442,0.023471876157575733,informational; withheld-outcome share above the maturity limit,Measured
+logistic_full,stress,window_oracle,False,0.04076963775801371,0.040633510817651174,-0.003350115154297839,informational; withheld-outcome share above the maturity limit,Measured
+logistic_primary,stress,training_prior,True,0.04100548065544161,0.048342619640497984,0.1517737151941565,informational; withheld-outcome share above the maturity limit,Measured
+logistic_primary,stress,last_matured_cohort,True,0.04100548065544161,0.04174957869886442,0.017822887478456173,informational; withheld-outcome share above the maturity limit,Measured
+logistic_primary,stress,window_oracle,False,0.04100548065544161,0.040633510817651174,-0.00915426283147669,informational; withheld-outcome share above the maturity limit,Measured
+bayes_hierarchical_primary,stress,training_prior,True,0.04073566440862589,0.048342619640497984,0.15735504795647293,informational; withheld-outcome share above the maturity limit,Measured
+bayes_hierarchical_primary,stress,last_matured_cohort,True,0.04073566440862589,0.04174957869886442,0.02428561728854295,informational; withheld-outcome share above the maturity limit,Measured
+bayes_hierarchical_primary,stress,window_oracle,False,0.04073566440862589,0.040633510817651174,-0.002514023251231068,informational; withheld-outcome share above the maturity limit,Measured
+bayes_hierarchical_primary_v2,stress,training_prior,True,0.04073527242260738,0.048342619640497984,0.15736315645413868,informational; withheld-outcome share above the maturity limit,Measured
+bayes_hierarchical_primary_v2,stress,last_matured_cohort,True,0.04073527242260738,0.04174957869886442,0.024295006269958508,informational; withheld-outcome share above the maturity limit,Measured
+bayes_hierarchical_primary_v2,stress,window_oracle,False,0.04073527242260738,0.040633510817651174,-0.0025043763856114065,informational; withheld-outcome share above the maturity limit,Measured
+hazard_competing_risks,stress,training_prior,True,0.041014668489451046,0.048342619640497984,0.15158365859238843,informational; withheld-outcome share above the maturity limit,Measured
+hazard_competing_risks,stress,last_matured_cohort,True,0.041014668489451046,0.04174957869886442,0.01760281737725322,informational; withheld-outcome share above the maturity limit,Measured
+hazard_competing_risks,stress,window_oracle,False,0.041014668489451046,0.040633510817651174,-0.009380377529039308,informational; withheld-outcome share above the maturity limit,Measured

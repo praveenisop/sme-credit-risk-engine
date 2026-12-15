@@ -1,0 +1,37 @@
+{
+  "generated_utc": "2026-12-15T12:29:53+00:00",
+  "git_commit": "bd6bf18ade240d6ae6c9f9d5a4464459c55563d7",
+  "git_branch": "institutional-hardening",
+  "git_worktree_clean": false,
+  "model_artifacts_sha256": {
+    "models/phase3/bayes_hierarchical_primary.joblib": "5024ff42d9b463c1f2da72fad6786fcf13cb6b6c4a581fb975413f7d3f5ee64b",
+    "models/phase3/lightgbm_full.joblib": "e608d1eea0f9b6743644853a5d1899e42f15f024ccf4751d7d88053b7a5a21cd",
+    "models/phase3/lightgbm_primary.joblib": "76c72b2c8c8241906ba743cacb33ec25e9b1df5c686ebf4d617c0998c69522ad",
+    "models/phase3/logistic_full.joblib": "ecb434e9e87a9195a4c5e85e67b5587b523c7340d4876e3cd809f6a40ac6ad94",
+    "models/phase3/logistic_primary.joblib": "18143b8bfffd3196c62b0fb323f882bbefcf30a4338604166aeb46ee8378adf4",
+    "models/phase5/bayes_hierarchical_primary_v2.joblib": "16262b08a7d6637601d78100f92d97f10d0cc3cb21cc830f199dd62b8b2f8e50",
+    "models/phase5/hazard_competing_risks.joblib": "bb7f7d75fd817a6d68c99e5d2192067ecd842a482d29ab2ba2f21190866a3c5c"
+  },
+  "config_sha256": {
+    "configs/base.toml": "5c9b4f5672fe05bc605bb0dd5053403f6c725a8a3561e4db9c53496be034cf05",
+    "configs/baseline.toml": "f340a3ab9fffec3c951611fef4c7f3b7326204df0a05ae89a275828ce7739b50",
+    "configs/experiments.toml": "772953f0e299f1b67680938516955775d63d0786cc41bfd8f1ecc8824796d0b8",
+    "configs/hardening.toml": "977864411691fc8bec21805c4540efbe232f58a2b18f94c24f2d5b74ffa3500a",
+    "configs/modelling.toml": "04dbfd54aefa2e58350608dfb9d6d852aa747da8d1f418ee190eaf2d2b927dc4",
+    "configs/risk.toml": "8b6c697a90ebbd4c409ae00a3d58b1ecdf33a9c5c9db9ed2e68307be3ae11535",
+    "configs/sba_7a.toml": "76b251d8e77f55596c709db941ed801bbd93cbd021b6155c87a77d40b8f9626e"
+  },
+  "sample_manifest": {
+    "output_sha256": "269bc664048e546b32fb54c0d2db71b8996b26bf2f933c9e0b49ac71edcf3d89",
+    "input_sha256": "05677fb7a198716bf3c08e121dbd9ce8ddd4f78782c739e9adc7243abc4e7d11",
+    "provenance_sha256": "ed73c6a48dd332ad0af0f862dfe1369f697a2e03e4a89fac9f37d72b40a0fa93",
+    "spec_sha256": "04dbfd54aefa2e58350608dfb9d6d852aa747da8d1f418ee190eaf2d2b927dc4"
+  },
+  "package_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "lightgbm": "4.7.0"
+  }
+}

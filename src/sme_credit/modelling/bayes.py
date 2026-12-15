@@ -140,6 +140,7 @@ def fit(
     tune: int,
     chains: int,
     seed: int,
+    target_accept: float = 0.9,
 ):
     import pymc as pm
 
@@ -165,7 +166,7 @@ def fit(
             cores=chains,
             random_seed=seed,
             progressbar=False,
-            target_accept=0.9,
+            target_accept=target_accept,
         )
     return model, idata
 

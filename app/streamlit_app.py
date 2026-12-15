@@ -20,15 +20,20 @@ for p in (str(APP_DIR), str(ROOT / "src")):
         sys.path.insert(0, p)
 
 from views import (  # noqa: E402
+    bayes_diag,
     calibration,
     docs,
     el_calculator,
     explain,
+    governance,
     models,
     monitoring,
     overview,
     portfolio,
     predict,
+    stress,
+    survival,
+    validation,
 )
 from views.common import sidebar_notice  # noqa: E402
 
@@ -45,9 +50,9 @@ st.set_page_config(
 @st.cache_resource(show_spinner="Verifying model bundle…")
 def get_bundle() -> Bundle:
     bundle = Bundle(APP_DIR / "assets")
-    # Load both models now, so a hash or library-version mismatch is reported at
+    # Load the served model now, so a hash or library-version mismatch is reported at
     # start-up with its reason instead of failing later inside a page.
-    _ = bundle.champion, bundle.bayes
+    _ = bundle.champion
     return bundle
 
 
@@ -74,14 +79,19 @@ def main() -> None:
                 page(models, "Model comparison", "🏁"),
                 page(calibration, "Calibration", "🎯"),
                 page(explain, "Explainability", "🔍"),
+                page(survival, "Survival & competing risks", "⏳"),
+                page(bayes_diag, "Bayesian diagnostics", "🎲"),
             ],
             "Decisions": [
                 page(predict, "PD prediction", "🧮"),
                 page(el_calculator, "Expected-loss calculator", "💷"),
                 page(portfolio, "Portfolio & cohorts", "🗂️"),
+                page(stress, "Portfolio stress & economics", "🌡️"),
             ],
             "Governance": [
+                page(validation, "Internal validation", "✅"),
                 page(monitoring, "Model monitoring", "🛰️"),
+                page(governance, "Alerts & governance", "🚦"),
                 page(docs, "Documentation & limitations", "📄"),
             ],
         }

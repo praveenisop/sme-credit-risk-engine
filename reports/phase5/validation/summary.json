@@ -1,0 +1,32 @@
+{
+  "champion": "lightgbm_full",
+  "models": [
+    "lightgbm_full",
+    "lightgbm_primary",
+    "logistic_full",
+    "logistic_primary",
+    "bayes_hierarchical_primary",
+    "bayes_hierarchical_primary_v2",
+    "hazard_competing_risks"
+  ],
+  "bootstrapped_models": [
+    "lightgbm_full",
+    "logistic_primary",
+    "bayes_hierarchical_primary",
+    "bayes_hierarchical_primary_v2",
+    "hazard_competing_risks"
+  ],
+  "replicates": 500,
+  "protocol": {
+    "validation": "selection window; out-of-fold calibrated by approval year",
+    "test": "exploratory; outcomes previously inspected; never used for choices",
+    "stress": "informational; withheld-outcome share above the maturity limit"
+  },
+  "cutoffs_from_validation": {
+    "0.05": 0.15,
+    "0.1": 0.11393692777212615,
+    "0.2": 0.07493627867459643
+  },
+  "reproduction_all_match": true,
+  "sample_sha256": "269bc664048e546b32fb54c0d2db71b8996b26bf2f933c9e0b49ac71edcf3d89"
+}

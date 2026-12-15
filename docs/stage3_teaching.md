@@ -114,6 +114,6 @@ where $C$ is net carry per year (margin minus capital and servicing cost). $\Pi$
 
 $$\text{PD}^* = \frac{C L - \text{origination}}{\text{LGD}\cdot\text{EAD} + L(1-t)C}.$$
 
-**Measured under the illustrative economics (`reports/phase4/decision_analysis.csv`).** The SBA guarantee reduces the lender's loss severity so much that the median break-even PD for approved loans is about 0.59. The 9–13% of loans declined are small loans whose fixed costs exceed the carry (PD* = 0). A PD model ranks risk; price, severity, guarantee and costs decide where the line falls.
+**Measured under the illustrative economics (`reports/phase4/decision_analysis.csv`).** The SBA guarantee reduces the lender's loss severity so much that the median break-even PD for approved loans is about 0.59. The 8–13% of loans declined are all under $100,000 in every window (median $10,000), and for 70–74% of them the break-even PD is zero, so fixed costs decide them (`reports/phase8/decline_size_check.csv`). A PD model ranks risk; price, severity, guarantee and costs decide where the line falls.
 
 **Back-test (Measured, `el_backtest_by_cohort.csv`).** The gross EL rate is 1.7–2.0% per cohort, against a realised charge-off proxy of 1.1–2.9%. FY2009 is under-predicted and later years are over-predicted, mirroring the PD calibration gap in section 4.

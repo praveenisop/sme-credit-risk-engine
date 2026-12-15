@@ -70,11 +70,6 @@ class Bundle:
         return artifacts.load(self.path / f"{self.champion_id}.joblib")
 
     @cached_property
-    def bayes(self) -> tuple[dict, dict] | None:
-        name = "bayes_hierarchical_primary.joblib"
-        return artifacts.load(self.path / name) if self.has(name) else None
-
-    @cached_property
     def risk(self):
         return engine.load_config(self.path / "configs/risk.toml", root=self.path)
 
@@ -121,25 +116,18 @@ def explain_one(payload: dict, frame: pd.DataFrame) -> dict[str, Any]:
     }
 
 
-def bayes_interval(
-    payload: dict, inputs: dict[str, Any], level: float = 0.9
-) -> dict[str, float]:
-    post, cal = payload["model"], payload["calibrator"]
-    cols = [
-        "GrossApproval",
-        "SBAGuaranteedApproval",
-        "BusinessType",
-        "RevolverStatus",
-        "FranchiseStatus",
-        "ProcessingMethod",
-        "BorrState",
-    ]
-    frame = pd.DataFrame([{c: inputs[c] for c in cols}])
-    draws = cal.transform(post.draws(frame)[:, 0])
-    lo, hi = np.quantile(draws, [(1 - level) / 2, (1 + level) / 2])
-    return {
-        "mean": float(draws.mean()),
-        "lo": float(lo),
-        "hi": float(hi),
-        "level": level,
-    }
+# Project convergence rule (docs/model_card.md, Bayesian section).
+BAYES_RULE = {"max_r_hat": 1.01, "min_ess": 400, "max_divergences": 0}
+
+
+def bayes_meets_rule(diagnostics: dict[str, Any]) -> bool:
+    """True only if every rule holds; missing diagnostics fail the rule."""
+    try:
+        return (
+            float(diagnostics["max_r_hat"]) < BAYES_RULE["max_r_hat"]
+            and float(diagnostics["min_ess_bulk"]) >= BAYES_RULE["min_ess"]
+            and float(diagnostics["min_ess_tail"]) >= BAYES_RULE["min_ess"]
+            and int(diagnostics["divergences"]) <= BAYES_RULE["max_divergences"]
+        )
+    except (KeyError, TypeError, ValueError):
+        return False

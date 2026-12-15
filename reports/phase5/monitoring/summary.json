@@ -1,0 +1,37 @@
+{
+  "champion": "lightgbm_full",
+  "auc_reference_validation": 0.6764094111921497,
+  "cohort_states": {
+    "RED": 7,
+    "AMBER": 1
+  },
+  "structural_states": {
+    "RED": 8
+  },
+  "structural_features": [
+    "ProcessingMethod"
+  ],
+  "segment_states": {
+    "GREEN": 78,
+    "NOT ASSESSED": 78,
+    "RED": 57,
+    "AMBER": 49
+  },
+  "thresholds": {
+    "psi_amber": 0.1,
+    "psi_red": 0.25,
+    "oe_amber": 0.15,
+    "oe_red": 0.3,
+    "auc_drop_amber": 0.03,
+    "auc_drop_red": 0.06,
+    "min_loans": 500,
+    "structural_features": [
+      "ProcessingMethod"
+    ],
+    "unseen_share_amber": 0.05,
+    "unseen_share_red": 0.1,
+    "structural_mix_amber": 0.1,
+    "structural_mix_red": 0.2
+  },
+  "replay_caveat": "Lagging indicators use matured five-year outcomes; a live monitor sees them only five years after approval."
+}

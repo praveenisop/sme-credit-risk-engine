@@ -10,6 +10,7 @@ TABS = {
     "Responsible use": "docs/responsible_use.md",
     "Model card": "docs/model_card.md",
     "Limitations (full list)": "docs/limitations.md",
+    "Validation report": "docs/validation_report.md",
 }
 
 

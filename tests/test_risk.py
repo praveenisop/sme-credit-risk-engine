@@ -151,3 +151,63 @@ def test_load_config_resolves_the_measured_proxy(tmp_path):
     assert a.lgd_source.startswith("Measured proxy")
     assert set(scen) == {"baseline", "adverse", "severe"}
     assert e.expected_life_years > 0
+
+
+def _econ(life, horizon=5.0):
+    from sme_credit.risk.engine import Economics
+
+    return Economics(
+        annual_rate=0.11,
+        funding_cost=0.05,
+        expected_life_years=life,
+        default_timing=0.5,
+        origination_cost=1500.0,
+        servicing_cost_per_year=250.0,
+        capital_ratio=0.08,
+        cost_of_capital=0.10,
+        hurdle=0.0,
+        pd_horizon_years=horizon,
+    )
+
+
+def test_loan_life_pd_is_identity_at_the_horizon_and_closed_form_otherwise():
+    from sme_credit.risk import engine
+
+    assert float(engine.loan_life_pd(0.10, _econ(5.0))) == pytest.approx(0.10)
+    # Regression (horizon mismatch): a 3-year life must not use the 5-year PD.
+    assert float(engine.loan_life_pd(0.10, _econ(3.0))) == pytest.approx(1 - 0.9**0.6)
+    assert float(engine.loan_life_pd(0.10, _econ(3.0))) < 0.10
+
+
+def test_horizon_pd_round_trip():
+    from sme_credit.risk import engine
+
+    e = _econ(3.0)
+    back = engine.horizon_pd_from_life(engine.loan_life_pd(np.array([0.02, 0.2]), e), e)
+    assert np.allclose(back, [0.02, 0.2])
+
+
+def test_expected_loss_covers_the_same_years_as_the_carry():
+    from sme_credit.risk import engine
+
+    e = _econ(3.0)
+    ead = np.array([100_000.0])
+    prof = engine.expected_profit(np.array([0.10]), np.array([0.6]), ead, e)
+    life_pd = engine.loan_life_pd(np.array([0.10]), e)[0]
+    assert prof["pd_life"].iloc[0] == pytest.approx(life_pd)
+    assert prof["expected_loss_life"].iloc[0] == pytest.approx(
+        0.6 * 100_000.0 * life_pd
+    )
+    # The old definition used the five-year PD with a three-year carry.
+    assert prof["expected_loss_life"].iloc[0] < 0.6 * 100_000.0 * 0.10
+
+
+def test_breakeven_pd_is_on_the_five_year_scale_and_gives_zero_profit():
+    from sme_credit.risk import engine
+
+    e = _econ(3.0)
+    ead = np.array([200_000.0])
+    star = engine.breakeven_pd(np.array([0.6]), ead, e)
+    prof = engine.expected_profit(star, np.array([0.6]), ead, e)["expected_profit"]
+    assert prof.iloc[0] == pytest.approx(e.hurdle, abs=1e-6)
+    assert 0.0 < star[0] < 1.0

@@ -44,13 +44,15 @@ Candidates: L2 logistic regression (alpha 0, 1, 10, 100) and LightGBM (8 shallow
 
 ## Performance of the champion (lightgbm_full)
 
-95% row-bootstrap intervals in brackets.
+95% approval-month block-bootstrap intervals in brackets (500 replicates, Measured from `reports/phase5/validation/bootstrap_intervals.csv`). ROC-AUC, log loss and the calibration metrics re-estimate the calibrator in every replicate; the model itself is not refitted, so model-estimation uncertainty is not included. PR-AUC has no interval. Two intercepts are shown because they are different quantities: **CITL** fixes the calibration slope at 1 (offset model; the validation report's measure), and the **free-slope intercept** of a logistic fit is not used for inference. Earlier versions of this table labelled the free-slope intercept as "cal. intercept" and used Phase 3 row-bootstrap intervals; both are superseded.
 
-| window | n | observed | mean PD | ROC-AUC | PR-AUC | Brier | log loss | cal. intercept | cal. slope |
+| window | n | observed | mean PD | ROC-AUC [95%] | PR-AUC | Brier | log loss [95%] | CITL, slope fixed at 1 [95%] | calibration slope [95%] |
 |---|---|---|---|---|---|---|---|---|---|
-| Validation FY2009–11 (out-of-fold calibrated; decides) | 120,000 | 5.78% | 5.76% | 0.6764 [0.6696, 0.6826] | 0.1218 | 0.0531 | 0.2097 [0.2055, 0.2129] | -0.35 | 0.86 |
-| Test FY2012–14 (exploratory) | 120,460 | 3.55% | 4.84% | 0.6073 [0.5982, 0.6165] | 0.0497 | 0.0346 | 0.1538 [0.1511, 0.1570] | -1.37 | 0.64 |
-| Stress FY2015–16 (informational) | 104,397 | 4.24% | 4.88% | 0.6070 [0.5974, 0.6141] | 0.0572 | 0.0407 | 0.1743 [0.1705, 0.1777] | -1.20 | 0.64 |
+| Validation FY2009–11 (out-of-fold calibrated; decides) | 120,000 | 5.78% | 5.76% | 0.6764 [0.6576, 0.6886] | 0.1218 | 0.0531 | 0.2097 [0.2001, 0.2206] | +0.00 [−0.02, +0.02] | 0.86 [0.77, 0.90] |
+| Test FY2012–14 (exploratory) | 120,460 | 3.55% | 4.84% | 0.6073 [0.5950, 0.6196] | 0.0497 | 0.0346 | 0.1538 [0.1504, 0.1572] | −0.33 [−0.40, −0.26] | 0.64 [0.56, 0.70] |
+| Stress FY2015–16 (informational) | 104,397 | 4.24% | 4.88% | 0.6070 [0.5956, 0.6166] | 0.0572 | 0.0407 | 0.1743 [0.1708, 0.1784] | −0.15 [−0.22, −0.08] | 0.64 [0.55, 0.69] |
+
+**Out-of-time calibration (Phase 6 diagnostic, Measured from `reports/phase5/validation/yearly.csv`).** The champion's mean PD stays roughly flat at 4.8–6.4% across FY2009–16, while the observed charge-off rate falls from 8.81% (2009) to 3.35–3.83% (2011–14) and 4.17–4.32% (2015–16). Observed-to-expected ratios therefore fall from 1.76 (2009) to 0.66 (2011), and sit at 0.70–0.78 in the test window. This is a base-rate shift that the model does not track. **No recalibration was made.** The validation calibrator is fixed; re-fitting it now would use test outcomes and count as test-tuning. No matured out-of-sample cohort exists before the test window to refit it on, because the cohorts six years earlier are training data. The shift is therefore a documented limitation, not a corrected defect.
 
 All finalists (calibrated, validation out of fold):
 
@@ -66,19 +68,67 @@ Youden threshold on validation: 0.0608. Confusion matrices per window are in `re
 
 ## Bayesian hierarchical challenger
 
-PyMC NUTS, 4 chains × 1000 draws, on 15,017 exact binomial cells from 469,233 loans. Diagnostics (default prior): max R-hat 1.022, min bulk ESS 201, min tail ESS 347, divergences 0.
+The same model (`bayes_hierarchical_primary`: partially pooled state effects, banded
+factors, exact binomial cells) was sampled twice. Neither run is promoted; the
+champion is unchanged. All figures are **Measured** from the runs named.
 
-| prior (beta sd, sigma sd) | sigma posterior mean | val log loss (raw) | max R-hat | divergences |
-|---|---|---|---|---|
-| default (1.0, 0.5) | 0.323 | 0.22184 | 1.022 | 0 |
-| tight (0.5, 0.25) | 0.321 | 0.22177 | 1.027 | 0 |
-| wide (2.5, 1.0) | 0.321 | 0.22183 | 1.017 | 0 |
+**v1 (Phase 3, `reports/phase3/bayes/summary.json`):** NUTS, 4 chains, 1,000 tuning
+and 1,000 draws per chain, on 15,017 cells from 469,233 loans.
 
-Mean width of the 90% credible interval for a validation loan's PD (raw posterior): 1.33%.
+| prior (beta sd, sigma sd) | sigma posterior mean | val log loss (raw) | max R-hat | min bulk ESS | divergences |
+|---|---|---|---|---|---|
+| default (1.0, 0.5) | 0.323 | 0.22184 | 1.022 | 201 | 0 |
+| tight (0.5, 0.25) | 0.321 | 0.22177 | 1.027 | 241 | 0 |
+| wide (2.5, 1.0) | 0.321 | 0.22183 | 1.017 | 220 | 0 |
 
-**Convergence caveat:** the largest R-hat (1.027) exceeds the strict 1.01 guideline, although there are no divergences and conclusions do not change across priors. Treat posterior intervals as approximate; a longer run (more tuning and draws) is the remedy.
+**v2 (Phase 5, `reports/phase5/bayes_v2/summary.json`):** the same model with 3,000
+tuning and 2,000 draws per chain, target acceptance 0.95, 4 chains. Each fit is
+tested against the rule R-hat < 1.01, bulk and tail ESS ≥ 400, no divergences and
+energy BFMI ≥ 0.3.
 
-Posterior predictive check: observed yearly default counts fall inside the 90% predictive interval in 0 of 21 approval years. The model has no year or economic-cycle term, so it cannot reproduce year-to-year swings in the default rate; this misfit is expected and is the same base-rate problem the calibrator addresses (`reports/phase3/bayes/posterior_predictive_counts.csv`).
+| prior | max R-hat | min bulk ESS | min tail ESS | divergences | min BFMI | rule met |
+|---|---|---|---|---|---|---|
+| default (1.0, 0.5) | 1.0068 | 532 | 771 | 0 | 0.75 | yes |
+| tight (0.5, 0.25) | 1.0090 | **396** | 697 | 0 | 0.72 | **no** (bulk ESS < 400) |
+| wide (2.5, 1.0) | 1.0066 | 568 | 941 | 0 | 0.75 | yes |
+
+Sigma posterior mean is 0.317–0.322 across the v2 priors. The calibrated validation
+log loss is 0.21319 for v2 and 0.21319 for v1; the champion's is 0.2097. Neither
+Bayesian run beats the champion.
+
+**Serving status (Phase 8).** The v1 posterior is **not served and is no longer in the
+application bundle**. It failed the convergence rule (max R-hat 1.0217, bulk ESS 201;
+`BAYES_RULE` in `src/sme_credit/app_support.py`: max R-hat < 1.01, bulk and tail ESS
+≥ 400, no divergences; strict inequality on R-hat). The predict page shows no Bayesian
+interval. The original file is kept as research evidence in `models/phase3/` (local,
+git-ignored; see `docs/model_artifacts.md`). Its earlier history stays in Git.
+v2 is not promoted, so it is not served either. The v2 default prior passes the
+rule, but the tight prior does not, and the selection rule for promotion (a paired
+log-loss difference that excludes zero) has not been met.
+
+**Posterior predictive check (v2, raw posterior, before calibration).** The share of
+groups whose observed defaults fall inside the 90% predictive interval:
+
+| group | in-sample (development) | out of time (validation, test, stress) |
+|---|---|---|
+| approval year | 0% of years (no year term in the model) | 0% of out-of-time years |
+| BusinessType | 100% of levels | 0% of levels |
+| size band | 100% of levels | 0% of levels |
+| ProcessingMethod band | 100% of levels | 33% of levels (validation) |
+
+The model has no year or cycle term, so out-of-time misfit is expected. The
+calibrator corrects the overall level; it does not correct the segment pattern. The
+segment-level miss is a limitation of the model, not a convergence problem.
+
+**Unseen categories.** Unseen states are almost absent: one validation loan
+(share 0.0008%) and none in stress. The seen-versus-unseen interval-width comparison
+is therefore **Not Available** (no unseen rows to measure). The "other" processing
+band carries 9% of validation loans, 15% of test loans and 16% of stress loans, all
+scored from the pooled effect.
+
+**Interval width (v1, validation, raw posterior):** mean 90% credible-interval width
+for a loan's PD is 1.33%. Per-loan widths by size band from v2 are in
+`reports/phase5/bayes_v2/interval_widths.csv` (seen states only).
 
 ## Explainability, ablation and drift
 

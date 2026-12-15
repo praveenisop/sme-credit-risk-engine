@@ -1,0 +1,7 @@
+quantity,status,reason,used_instead
+"Economic LGD (recoveries net of workout costs, discounted)",Not Available,"The SBA file has no recovery cash flows, workout costs or resolution dates beyond charge-off.","Charge-off severity proxy (GrossChargeOffAmount / approved amount), Measured; or an assumed LGD (Assumption)."
+Exposure at default (balance at default),Not Available,No balance history or amortisation schedule; only approved amounts.,"Approved amount x CCF (Assumption). The severity proxy already embeds the balance-at-default share, so it is paired with CCF 1."
+Recoveries and guarantee payments actually received,Not Available,Guarantee purchase and recovery amounts are not in the file.,"Guaranteed share x share honoured (Assumption, default 1.0)."
+"Pricing (interest rate, fees) per loan",Not Available,The public file has no loan-level pricing usable for margins.,A single annual rate and funding cost (Assumptions).
+True default date,Not Available,"Only ChargeOffDate, an accounting event after delinquency.",Charge-off date as an observed proxy.
+Macroeconomic scenario linkage,Not Available,No macro model is fitted; scenario shifts are not linked to any economic forecast.,Illustrative PD log-odds shifts and LGD add-ons.

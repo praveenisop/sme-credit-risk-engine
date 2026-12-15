@@ -14,7 +14,8 @@
     "servicing_cost_per_year": 250.0,
     "capital_ratio": 0.08,
     "cost_of_capital": 0.12,
-    "hurdle": 0.0
+    "hurdle": 0.0,
+    "pd_horizon_years": 5.0
   },
   "note": "All economics are Assumptions. Simulated realised profit applies them to observed outcomes. Test rows are exploratory. Not IFRS 9."
 }
