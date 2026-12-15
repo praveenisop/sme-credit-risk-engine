@@ -50,6 +50,8 @@ select = ["E", "W", "F", "I", "B", "UP"]
 # App pages hold user-facing Markdown and LaTeX prose; hard-wrapping it inside Python
 # strings hurts readability without making the code clearer.
 "app/views/*" = ["E501"]
+# The validation report generator is mostly Markdown prose in string literals.
+"src/sme_credit/validation/report.py" = ["E501"]
 
 [tool.ruff.format]
 quote-style = "double"

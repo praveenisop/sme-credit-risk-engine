@@ -130,7 +130,74 @@ def score_psi(reference: np.ndarray, current: np.ndarray, bins: int = 10) -> flo
     return psi(e, a)
 
 
+def categorical_psi_seen(
+    reference: pd.Series, current: pd.Series, eps: float = 1e-6
+) -> float:
+    """PSI over the levels seen in the reference, with unseen levels reported elsewhere.
+
+    Reference shares e sum to one over the reference levels. Current shares a use all
+    current rows as the denominator, so a level that moved into the unseen set lowers
+    the seen shares rather than being renormalised away. A level that never appears in
+    the reference has no defined PSI term (e = 0); its mass is returned by
+    monitoring.unseen_share and reported as its own alert. Seen levels that vanish
+    from the current sample use the floor eps.
+
+    This replaces categorical_psi for monitoring. The old function normalises over the
+    union of levels, so one unseen level with a 1e-6 reference share can dominate the
+    sum (about 0.9 for an 8% new category).
+    """
+    ref = (
+        reference.astype(object)
+        .fillna("MISSING")
+        .astype(str)
+        .value_counts(normalize=True)
+    )
+    cur_counts = current.astype(object).fillna("MISSING").astype(str).value_counts()
+    n_cur = float(cur_counts.sum())
+    if n_cur == 0 or ref.empty:
+        return float("nan")
+    e = np.clip(ref.to_numpy(dtype=float), eps, None)
+    a = np.clip(
+        cur_counts.reindex(ref.index, fill_value=0).to_numpy(dtype=float) / n_cur,
+        eps,
+        None,
+    )
+    return float(np.sum((a - e) * np.log(a / e)))
+
+
+def categorical_tvd(reference: pd.Series, current: pd.Series) -> float:
+    """Total-variation distance between two category mixes: 0.5 * sum |a - e|.
+
+    Bounded in [0, 1] and interpretable as the share of loans whose category would
+    have to move to reproduce the reference mix. Unlike PSI it has no log term, so a
+    level that vanishes or appears contributes its mass, not an unbounded value. Used
+    for structural (data-definition) features, where levels appear and disappear.
+    """
+    ref = (
+        reference.astype(object)
+        .fillna("MISSING")
+        .astype(str)
+        .value_counts(normalize=True)
+    )
+    cur = (
+        current.astype(object)
+        .fillna("MISSING")
+        .astype(str)
+        .value_counts(normalize=True)
+    )
+    levels = ref.index.union(cur.index)
+    e = ref.reindex(levels, fill_value=0.0).to_numpy(dtype=float)
+    a = cur.reindex(levels, fill_value=0.0).to_numpy(dtype=float)
+    return float(0.5 * np.abs(a - e).sum())
+
+
 def categorical_psi(reference: pd.Series, current: pd.Series) -> float:
+    """Legacy PSI over the union of levels, normalised over that union.
+
+    Kept unchanged so the Phase 3 drift table (reports/phase3/drift_features.csv)
+    stays reproducible. It includes the unseen-level floor artefact described in
+    categorical_psi_seen; do not use it for monitoring.
+    """
     # astype(object) first: a pandas Categorical rejects fill values it does not list.
     ref = reference.astype(object).fillna("MISSING").astype(str).value_counts()
     cur = current.astype(object).fillna("MISSING").astype(str).value_counts()

@@ -1,0 +1,7 @@
+model,window,score,q05,q25,q50,q75,q95,protocol,evidence
+lightgbm_full,validation,raw,0.03409497202874201,0.06113508641432645,0.10299250124140316,0.19114084300609574,0.34196500996490975,selection window; out-of-fold calibrated by approval year,Measured
+lightgbm_full,validation,cal,0.017964071856287428,0.03132422802850356,0.0431791221826809,0.06233538191395961,0.15,selection window; out-of-fold calibrated by approval year,Measured
+lightgbm_full,test,raw,0.031944368395516926,0.058273297574430095,0.09474701382583606,0.1680429864874734,0.28496309508677103,exploratory; outcomes previously inspected; never used for choices,Measured
+lightgbm_full,test,cal,0.018029620090148104,0.031900870023727934,0.04146031746031746,0.05238344683080147,0.10468715454344461,exploratory; outcomes previously inspected; never used for choices,Measured
+lightgbm_full,stress,raw,0.033034128741076224,0.05938516803567179,0.09791131596678275,0.1703796898347118,0.2839524576424891,informational; withheld-outcome share above the maturity limit,Measured
+lightgbm_full,stress,cal,0.018029620090148104,0.031900870023727934,0.04146031746031746,0.05629432624113476,0.10468715454344461,informational; withheld-outcome share above the maturity limit,Measured
